@@ -22,7 +22,8 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 - Pares {1,1} sin rígidos hasta n = 15; mínimo exacto de ciclos buenos 3, 5, 7, 7, 7, 7, 7, 11 para
   n = 8..15 (`results/v3/exact11_n14_15.txt`, `results/v3/LEEME.md`).
 - Sin corte de 2 aristas, mínimo de ciclos buenos 7, 7, 11, 15, 15, 15, 19 para n = 8..14
-  (`results/v3/nocut11_n8_14.txt`). Es una tendencia, no una cota.
+  (`results/v3/nocut11_n8_14.txt`), y para n = 15 **ningún par sin corte tiene menos de 24**
+  (`results/v3/nocut11_n15_cap24.txt`). Es evidencia computacional, no una cota.
 - Enchufes de un tramo (s = 1): ninguno con m ≤ 14 (`results/v3/plug1_m4_14.txt`).
 - Enchufes con s_W = 0 (clases Z y B): ninguno con hp = 1 para m ≤ 15. Mínimos de caminos
   hamiltonianos 6, 8, 10, 12, 12, 12, 12, 16, 18, 24, 24, 24 para m = 5..15

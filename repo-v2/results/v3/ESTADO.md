@@ -1,0 +1,59 @@
+# Estado de la investigación (v3) — nota para retomar
+
+Fecha de la última actualización: 2026-10-22. Rama `v3-investigacion`, último commit de esta
+nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
+
+## 1. Qué está demostrado (en el paper, `paper/paper_en_v2.tex`)
+
+- **Equivalencia** (Prop. 8.6): existe un bloque con puertos ⇔ existe un enchufe ⇔ la conjetura de
+  Sheehan es falsa. Un enchufe con s_W = 0 es lo mismo que un gadget rígido con s_W = 0.
+- **Un tramo** (Teor. 8.7): un par rígido con un único tramo induce un enchufe; por tanto
+  Sheehan ⇔ no existen pares rígidos de ese tipo.
+- **Corte de 2 aristas en el patrón {1,1}** (Def. 8.11, Prop. 8.12): casos (a)–(d). En (d), el
+  número de ciclos buenos es hp(X)·hp(Y) − 1, y el par es rígido solo si ambos lados son enchufes de
+  un tramo.
+- **Teorema 8.13 (patrón {1,1})**: (a) no hay pares rígidos con n ≤ 15 (cómputo); (b) si Γ tiene un
+  corte de 2 aristas, o Sheehan es falsa o n ≥ 30; (c) si Sheehan se cumple, un par rígido de orden
+  ≤ 29 no tiene corte de 2 aristas.
+- **Observación 8.14**: el patrón {1,1} para todo n sigue abierto.
+
+## 2. Evidencia computacional (no es demostración para todo n)
+
+- Pares {1,1} sin rígidos hasta n = 15; mínimo exacto de ciclos buenos 3, 5, 7, 7, 7, 7, 7, 11 para
+  n = 8..15 (`results/v3/exact11_n14_15.txt`, `results/v3/LEEME.md`).
+- Sin corte de 2 aristas, mínimo de ciclos buenos 7, 7, 11, 15, 15, 15, 19 para n = 8..14
+  (`results/v3/nocut11_n8_14.txt`). Es una tendencia, no una cota.
+- Enchufes de un tramo (s = 1): ninguno con m ≤ 14 (`results/v3/plug1_m4_14.txt`).
+- Enchufes con s_W = 0 (clases Z y B): ninguno con hp = 1 para m ≤ 15. Mínimos de caminos
+  hamiltonianos 6, 8, 10, 12, 12, 12, 12, 16, 18, 24, 24, 24 para m = 5..15
+  (`results/v3/plug_s0_classes_m5_13.txt`, `results/v3/plug_s0_classes_m15.txt`).
+- Recocido simulado para n = 15..22: mínimo encontrado 11 (no es una cota)
+  (`results/v3/anneal11_*.txt`).
+
+## 3. Lo que queda abierto
+
+- **Sheehan** para d = 4 (el caso 4-regular). Es equivalente a los resultados de §1; por la
+  literatura (Haxell–Seamone–Verstraëte, Thomassen, Brinkmann–De Pauw), los métodos conocidos no
+  llegan a d = 4 (ver `CORTES-11.md` y la conversación original).
+- **{1,1} para todo n**: falta excluir pares rígidos sin corte de 2 aristas con n ≥ 16.
+- **Plugs con s_W = 0 para todo m**: sin cota universal; la comprobación llega hasta m = 15.
+- **Hipótesis refutada**: «todo Q con hp ≥ 2 tiene un camino que difiere de P por un circuito
+  alternante de 4 aristas» es falsa (contraejemplos con m = 8, mínimo 6).
+
+## 4. Cómo reproducir
+
+- Paper: `cd repo-v2/paper && tectonic paper_en_v2.tex` (PDF de 30 páginas).
+- Plugs con s_W = 0: `cc -O2 -o wcls src/c/v3/wcls.c && CAP=40 ./wcls 13`
+  (m = 15 se reparte con `SPLIT=i/8`).
+- Estructura de extremales: `python3 src/python/v3/wcls_struct.py <salida.txt>`.
+- {1,1} exhaustivo: `M=2 CAP=12 HIST=1 ./near111 14` (ver `results/v3/LEEME.md`).
+- Verificaciones independientes: `src/python/v3/verifica_anneal.py`, `test_plug1.py`, `test_cut2.py`.
+
+## 5. Archivos clave
+
+- `paper/paper_en_v2.tex`, `paper/paper_en_v2.pdf`: el paper.
+- `CAMBIOS-v3.md`: changelog de la versión 3.
+- `CORTES-11.md`: notas del análisis de cortes de 2 aristas.
+- `results/v3/LEEME.md`: resultados por sección.
+- `src/c/v3/`: `near111.c`, `plug1.c`, `wcls.c`, `quot11.c`, `anneal11.c`.
+- `src/python/v3/`: verificaciones y análisis.

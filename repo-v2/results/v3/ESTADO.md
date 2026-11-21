@@ -13,8 +13,8 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
   número de ciclos buenos es hp(X)·hp(Y) − 1, y el par es rígido solo si ambos lados son enchufes de
   un tramo.
 - **Teorema 8.13 (patrón {1,1})**: (a) no hay pares rígidos con n ≤ 15 (cómputo); (b) si Γ tiene un
-  corte de 2 aristas, o Sheehan es falsa o n ≥ 30; (c) si Sheehan se cumple, un par rígido de orden
-  ≤ 29 no tiene corte de 2 aristas.
+  corte de 2 aristas, o Sheehan es falsa o n ≥ 32; (c) si Sheehan se cumple, un par rígido de orden
+  ≤ 31 no tiene corte de 2 aristas.
 - **Prop. `prop:rigidplug`** (2026-11-21): todo par {1,1} rígido es él mismo un enchufe de un tramo
   (puertos u₂, w₂). Por tanto: existe par {1,1} rígido ⇔ existe enchufe de un tramo, con o sin
   corte, y m₀ ≤ n₀ ≤ 2m₀. El caso «sin corte» deja de ser un caso aparte.
@@ -28,7 +28,11 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 - Sin corte de 2 aristas, mínimo de ciclos buenos 7, 7, 11, 15, 15, 15, 19 para n = 8..14
   (`results/v3/nocut11_n8_14.txt`), y para n = 15 **ningún par sin corte tiene menos de 24**
   (`results/v3/nocut11_n15_cap24.txt`). Es evidencia computacional, no una cota.
-- Enchufes de un tramo (s = 1): ninguno con m ≤ 14 (`results/v3/plug1_m4_14.txt`).
+- Enchufes de un tramo (s = 1): ninguno con m ≤ 15 (`results/v3/plug1_m4_14.txt`,
+  `results/v3/plug1_m15.txt`; m = 15 son 11 599 922 665 lados, hp mínimo 6). Por la Prop.
+  `prop:rigidplug` esto prueba por separado que no hay pares {1,1} rígidos con n ≤ 15.
+- Redes de copias de un par rígido más vértices extra (`src/c/v3/net11.c`): ninguna red de hasta
+  5 elementos da unicidad a partir de lo que la rigidez controla (Obs. `rem:nogo` del paper).
 - Enchufes con s_W = 0 (clases Z y B): ninguno con hp = 1 para m ≤ 15. Mínimos de caminos
   hamiltonianos 6, 8, 10, 12, 12, 12, 12, 16, 18, 24, 24, 24 para m = 5..15
   (`results/v3/plug_s0_classes_m5_13.txt`, `results/v3/plug_s0_classes_m15.txt`).

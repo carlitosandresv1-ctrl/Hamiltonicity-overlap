@@ -16,6 +16,7 @@ Generado con `src/c/v2/near11.c` (opciones nuevas `HIST`, `DETAIL`), `src/c/v3/n
 | `anneal11_n20_22_big.txt`, `anneal11_n20_22_seeded.txt` | {1,1}: segunda tanda para n = 20..22 (`CAP=3000`; más movimientos, o siembra desde n − 1) |
 | `exact11_n14_15.txt` | {1,1}: histograma exacto de ciclos buenos por debajo de 12, todos los pares, n = 14 y 15 (por posición p1 del segundo tramo) |
 | `det11_n13..15.txt`, `bloques11.txt`, `quot11_m5_9.txt` | {1,1}: pares con ≤ 11 ciclos buenos, su descomposición por cortes de 2 aristas y el q mínimo del cociente de la familia de dos K₄ |
+| `plug1_m15.txt` | lo mismo para m = 15, una ejecución por posición del tramo j = 0..6: ningún enchufe, hp mínimo 6 |
 | `plug1_m4_14.txt` | lados de un corte que separa los tramos («enchufes de un tramo» si hp = 1): histograma de hp por tamaño m (`src/c/v3/plug1.c`) |
 | `nocut11_n8_14.txt` | {1,1}: histograma de ciclos buenos separado según Γ tenga o no un corte de 2 aristas, n = 8..14, con los pares mínimos sin corte |
 | `anneal11_n20_22_best.txt` | resumen de esa tanda: líneas `SUMMARY` y pares con ≤ 15 ciclos buenos, verificados en Python |
@@ -128,7 +129,7 @@ Desde n = 17 esa familia ya no es la mejor. El 11 que encuentra el recocido en n
 - **Un lado sin tramos:** ese lado es un enchufe, lo que contradice Sheehan.
 - **Un tramo en cada lado:** todo ciclo distinto de H es bueno, y g = hp(X)·hp(Y) − 1 exactamente.
 
-Así que, suponiendo Sheehan, un par rígido con corte equivale a dos «enchufes de un tramo» (hp = 1). `src/c/v3/plug1.c` no encuentra ninguno con m ≤ 14 (`plug1_m4_14.txt`). La fórmula del último caso se ha comprobado en los 104 cortes de ese tipo de `det11_n13..15.txt`, y en esos pares no aparece ningún corte de los tipos imposibles.
+Así que, suponiendo Sheehan, un par rígido con corte equivale a dos «enchufes de un tramo» (hp = 1). `src/c/v3/plug1.c` no encuentra ninguno con m ≤ 15 (`plug1_m4_14.txt`, `plug1_m15.txt`). La fórmula del último caso se ha comprobado en los 104 cortes de ese tipo de `det11_n13..15.txt`, y en esos pares no aparece ningún corte de los tipos imposibles.
 
 ### Mínimo exacto con corte y sin corte (n = 8..14)
 

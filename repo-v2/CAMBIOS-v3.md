@@ -26,3 +26,10 @@ El PDF no se ha recompilado todavía: `paper/paper_en_v2.pdf` corresponde al tex
 - **§8.1, gadgets rígidos con s_W = 0.** La búsqueda negativa se reinterpreta como Sheehan para órdenes pequeños.
 - **§7.4 y problema abierto 2.** Encontrar un bloque con puertos refutaría Sheehan, así que la sustitución por bloques no puede cerrar el hueco del Cor. 7.x de ningún tamaño. El problema abierto 2 pasa a preguntar si (H₄) es estrictamente más fuerte que Sheehan.
 - **Escalera de pesos.** Para el peso 4 (s = 2) la cota pasa de «a lo sumo 3» a «a lo sumo 2» ciclos (Lema 8.9 y Teor. 8.6).
+
+## 2026-11-21
+
+- **Prop. `prop:rigidplug` (nueva).** Todo par {1,1} rígido es él mismo un enchufe de un tramo, con puertos u₂, w₂. Por tanto existe un par {1,1} rígido si y solo si existe un enchufe de un tramo, con o sin corte de 2 aristas, y m₀ ≤ n₀ ≤ 2m₀. Se reescriben la observación tras el Teorema 8.13 y el problema abierto 4.
+- **Obs. `rem:nogo` (nueva).** El doblado no se extiende a dos tramos: sustituyendo cada copia por un cuadrilátero se obtiene un grafo cúbico, y por el teorema de Smith la unicidad nunca se sigue de los cuatro recorridos que la rigidez controla. Búsqueda de redes con vértices extra hasta 5 piezas: ninguna (`src/c/v3/net11.c`).
+- **Enchufes de un tramo, m = 15.** Ninguno entre 11 599 922 665 lados; hp mínimo 6 (`results/v3/plug1_m15.txt`). El Teorema 8.13 pasa de n ≥ 30 a n ≥ 32 en (b) y de n ≤ 29 a n ≤ 31 en (c).
+- **Mínimo sin corte en n = 15.** Se añade al paper que ningún par sin corte de 2 aristas tiene menos de 24 ciclos buenos.

@@ -55,11 +55,13 @@ En particular, si el par es rígido y P_X contiene a lo sumo una arista de S, en
 
 Programa `src/c/v3/plug1.c`. Para cada tamaño m enumera todos los lados posibles del caso (d): P = 0…m−1, tramo en jj+1 con j ≤ (m−2)/2 (el resto sale por reflexión), y todos los 2-factores F_X con F_X ∩ P = {jj+1}. Para cada uno cuenta hp. Resultados en `results/v3/plug1_m4_14.txt`.
 
-| m | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| lados | 1 | 1 | 11 | 59 | 533 | 3 969 | 42 617 | 404 132 | 5 115 578 | 58 790 997 | 859 523 728 |
-| hp mínimo | 2 | 3 | 4 | 4 | 4 | 4 | 4 | 6 | 6 | 6 | 6 |
-| enchufes de un tramo (hp = 1) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| m | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lados | 1 | 1 | 11 | 59 | 533 | 3 969 | 42 617 | 404 132 | 5 115 578 | 58 790 997 | 859 523 728 | 11 599 922 665 |
+| hp mínimo | 2 | 3 | 4 | 4 | 4 | 4 | 4 | 6 | 6 | 6 | 6 | 6 |
+| enchufes de un tramo (hp = 1) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+La columna m = 15 es del 2026-11-21 (`results/v3/plug1_m15.txt`, 7 ejecuciones, una por posición del tramo).
 
 Una primera versión de `plug1.c` generaba algunos 2-factores varias veces. Eso infló el recuento de lados, pero no el mínimo de hp ni la ausencia de enchufes, porque todos los lados se visitaban. Está corregido, y el recuento corregido coincide con una enumeración por fuerza bruta en Python para m = 6..8.
 
@@ -75,7 +77,7 @@ Comprobaciones independientes (`src/python/v3/test_plug1.py`):
 
 que vale 3, 5, 7, 7, 7, 7, 7, 11, 11, 11, 11 para n = 8..18. Coincide con los mínimos exactos de `nocut11_n8_14.txt` (pares con corte) y de `exact11_n14_15.txt` (n = 15). El salto de 7 a 11 en n = 15 es el salto de hp_min de 4 a 6 en m = 11. Los bloques que aparecían en `bloques11.txt` son los lados de mínimo hp: el K₄ (m = 4, hp = 2), el de 5 vértices (hp = 3) y los de 6 y 7 (hp = 4).
 
-**Consecuencia para los pares rígidos.** Suponiendo Sheehan, un par {1,1} rígido con un corte de 2 aristas necesita dos enchufes de un tramo, y por la tabla cada uno tiene m ≥ 15. Así que tendría n ≥ 30.
+**Consecuencia para los pares rígidos.** Suponiendo Sheehan, un par {1,1} rígido con un corte de 2 aristas necesita dos enchufes de un tramo, y por la tabla cada uno tiene m ≥ 16. Así que tendría n ≥ 32.
 
 ## Lo que queda abierto
 
@@ -88,7 +90,7 @@ que vale 3, 5, 7, 7, 7, 7, 7, 11, 11, 11, 11 para n = 8..18. Coincide con los m�
 
 *Demostración.* (E(Γ) ∖ E(P)) ∪ {s} = F es un 2-factor. Un camino hamiltoniano Q entre u₂ y w₂ no usa la arista u₂w₂, así que Q + u₂w₂ es un ciclo hamiltoniano que contiene u₂w₂, y por el Lema `lem:oneone` es H. Luego Q = P. ∎
 
-**Consecuencia.** Existe un par {1,1} rígido ⇔ existe un enchufe de un tramo ⇔ existe un par {1,1} rígido con corte de 2 aristas (pegando dos copias). Si m₀ y n₀ son los órdenes mínimos, m₀ ≤ n₀ ≤ 2m₀. La enumeración de `plug1.c` (que admite la cuerda 0–(m−1)) es por sí sola una prueba independiente de que no hay pares {1,1} rígidos con n ≤ 14.
+**Consecuencia.** Existe un par {1,1} rígido ⇔ existe un enchufe de un tramo ⇔ existe un par {1,1} rígido con corte de 2 aristas (pegando dos copias). Si m₀ y n₀ son los órdenes mínimos, m₀ ≤ n₀ ≤ 2m₀. La enumeración de `plug1.c` (que admite la cuerda 0–(m−1)) es por sí sola una prueba independiente de que no hay pares {1,1} rígidos con n ≤ 15.
 
 **Por qué esto no cierra el problema (el regreso).** Sea X un enchufe de un tramo con tramo ab, y D un dispositivo de dos puertos (grado 3 en los puertos, 4 en el resto) pegado a a y b por un corte de 2 aristas. Entonces hp(X + D) = hp(D): D se recorre por un único camino, y X queda cubierto por dos caminos x…a, b…y, que con ab dan un camino hamiltoniano con s, es decir P; la otra cobertura x…b, a…y no existe. Así que X + D es un enchufe (y Sheehan es falsa) solo si D ya lo era. Tomar D = X da otro enchufe de un tramo del doble de tamaño, sin fin. Cerrar la cadena en anillo crea cortes de 4 aristas y aparecen recorridos que la rigidez no controla: coberturas {u₁…w₁, u₂…w₂} y caminos hamiltonianos entre puertos cruzados; un anillo de k copias tiene al menos k ciclos hamiltonianos. Lo que la rigidez sí controla: caminos u_i…w_i (únicos), la cobertura {u₁…w₂, w₁…u₂} (única) y la cobertura {u₁…u₂, w₁…w₂} (no existe).
 

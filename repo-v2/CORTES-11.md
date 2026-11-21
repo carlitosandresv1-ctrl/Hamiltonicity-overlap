@@ -107,7 +107,7 @@ Sea T = Γ un par {1,1} rígido con un único ciclo hamiltoniano, visto como pie
 
 *Demostración.* El 4-ciclo C₄ = u₁w₁u₂w₂ tiene el mismo perfil: a = b = Y = 1, Z = 0 (y además X = 1 y dos caminos cruzados). Si se sustituye cada copia por C₄, N se convierte en un multigrafo cúbico N₀, y el número de ciclos hamiltonianos de N₀ es el mismo polinomio en los estados, evaluado en los valores de C₄. Por el teorema de Smith, cada arista de un multigrafo cúbico está en un número par de ciclos hamiltonianos, así que N₀ no tiene exactamente uno. ∎
 
-Lo mismo vale si N deja dos polos libres (para construir un enchufe): se añade la arista entre ellos y se aplica Smith a esa arista. Con **un** vértice extra de grado 4, o dos adyacentes, el argumento sigue valiendo por el lema de la piruleta de Thomason (todos los grados impares salvo los dos extremos de la arista inicial). Con más vértices extra no hay argumento, y se buscó por ordenador.
+Lo mismo vale si N deja dos polos libres (para construir un enchufe): se añade la arista entre ellos y se aplica Smith a esa arista. Con **un** vértice extra v de grado 4 el argumento sigue valiendo por el lema de la piruleta de Thomason: empezando en v, todos los demás vértices tienen grado impar, así que cada arista de v está en un número par de ciclos hamiltonianos. Con más vértices extra no hay argumento, y se buscó por ordenador.
 
 **Búsqueda (`src/c/v3/net11.c`).** Redes de k copias de T y l vértices extra de grado 4, unidos por un emparejamiento perfecto de las 4(k+l) semiaristas (grafo simple). Se pide exactamente un ciclo hamiltoniano con todos los estados en {a, b, Y} y ninguno que use un estado no controlado.
 

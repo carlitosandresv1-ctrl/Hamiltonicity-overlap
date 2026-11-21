@@ -12,13 +12,15 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 - **Corte de 2 aristas en el patrón {1,1}** (Def. 8.11, Prop. 8.12): casos (a)–(d). En (d), el
   número de ciclos buenos es hp(X)·hp(Y) − 1, y el par es rígido solo si ambos lados son enchufes de
   un tramo.
-- **Teorema 8.13 (patrón {1,1})**: (a) no hay pares rígidos con n ≤ 15 (cómputo); (b) si Γ tiene un
+- **Teorema 8.15 (patrón {1,1})** (era el 8.13 antes del 2026-11-21): (a) no hay pares rígidos con n ≤ 15 (cómputo); (b) si Γ tiene un
   corte de 2 aristas, o Sheehan es falsa o n ≥ 32; (c) si Sheehan se cumple, un par rígido de orden
   ≤ 31 no tiene corte de 2 aristas.
-- **Prop. `prop:rigidplug`** (2026-11-21): todo par {1,1} rígido es él mismo un enchufe de un tramo
+- **Prop. 8.13 (`prop:rigidplug`)** (2026-11-21): todo par {1,1} rígido es él mismo un enchufe de un tramo
   (puertos u₂, w₂). Por tanto: existe par {1,1} rígido ⇔ existe enchufe de un tramo, con o sin
   corte, y m₀ ≤ n₀ ≤ 2m₀. El caso «sin corte» deja de ser un caso aparte.
-- **Observación 8.14**: el patrón {1,1} para todo n sigue abierto; equivale a la existencia de
+- **Observación 8.14 (`rem:nogo`)**: el doblado no se extiende a dos tramos (argumento de Smith y
+  búsqueda de redes).
+- **Observación 8.16**: el patrón {1,1} para todo n sigue abierto; equivale a la existencia de
   enchufes de un tramo.
 
 ## 2. Evidencia computacional (no es demostración para todo n)

@@ -119,6 +119,10 @@ Lo mismo vale si N deja dos polos libres (para construir un enchufe): se añade 
 | (2,1) (3,0) | 3 744, 6 040 | 0 |
 | (2,2) (3,1) (4,0) | 316 800, 862 560, 1 190 672 | 0 |
 | (1,4) (2,3) (3,2) (4,1) (5,0) | 7 962 624, 53 084 160, 170 323 200, 303 459 072, 387 099 936 | 0 |
+| (1,5) (2,4) (3,3) (4,2), con `SYM=1` | 802, 57 384, 3 800 250, 180 103 280 | 0 |
+| (1,6) (2,5), con `SYM=1` | 25 416, 1 416 820 | 0 |
+
+Con `SYM=1` se cuenta un solo representante por permutación de las semiaristas de cada vértice extra (los recuentos coinciden con los anteriores divididos por 24^l en (2,2), (3,1), (2,3) y (1,4)). Con 6 piezas, los casos (6,0) y (5,1) no se calcularon: los cubren Smith y Thomason. Con 7 piezas solo están hechos (1,6) y (2,5).
 
 **El caso k = 1 es circular.** Una pieza R de grado 4 que cierre una sola copia de T necesita tener un único estado; entonces R + C₄ sería un grafo con un único ciclo hamiltoniano, cuatro vértices de grado 3 en un cuadrilátero y el resto de grado 4: otro par rígido de peso 4.
 
@@ -126,4 +130,4 @@ Lo mismo vale si N deja dos polos libres (para construir un enchufe): se añade 
 
 **Relajación a multigrafos.** Permitiendo cuerdas dobles en F no aparece ningún enchufe de un tramo con m ≤ 13 (202 944 132 lados en m = 13), así que no hay ejemplos con los que ensayar construcciones.
 
-**Conclusión.** Sigue abierto si un enchufe de un tramo da un contraejemplo a Sheehan. Cualquier demostración tiene que usar información de Γ que no está en el perfil (por ejemplo, modificar Γ por dentro), o redes con seis o más elementos.
+**Conclusión.** Sigue abierto si un enchufe de un tramo da un contraejemplo a Sheehan. Cualquier demostración tiene que usar información de Γ que no está en el perfil (por ejemplo, modificar Γ por dentro), o redes con siete o más elementos.

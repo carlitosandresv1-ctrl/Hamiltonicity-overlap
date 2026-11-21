@@ -12,7 +12,7 @@ static const int TS[8][5]={{1,0,1},{1,2,3},{2,0,3,1,2},{2,0,1,2,3},{1,0,2},{1,0,
 static const int VS[6][3]={{1,0,1},{1,0,2},{1,0,3},{1,1,2},{1,1,3},{1,2,3}};
 static int st[16]; static int used[64], partner[64];
 static long long Nknown,Nunk; static int nunkstates;
-static int ALLOWINTRA=1;
+static int ALLOWINTRA=1,SYM=0;
 static void set_st(int e,int s){ const int*p = e<k?TS[s]:VS[s]; for(int i=0;i<4;i++){used[4*e+i]=0;partner[4*e+i]=-1;}
   for(int i=0;i<p[0];i++){int x=4*e+p[1+2*i],y=4*e+p[2+2*i]; used[x]=used[y]=1; partner[x]=y; partner[y]=x;} }
 static void assign(int e){
@@ -35,7 +35,10 @@ static void match(int h){ while(h<NH&&mate[h]>=0)h++;
     if(e1==e2){ if(e1>=k) continue; int p=h%4,q=o%4; if(!ALLOWINTRA) continue; if((p==0&&q==1)||(p==2&&q==3)) continue; }
     if(e1>=k&&e2>=k){ int dup=0; for(int i=0;i<4;i++){int m2=mate[4*e1+i]; if(m2>=0&&m2/4==e2)dup=1;} if(dup)continue; }
     if(e1<k&&e2>=k){ /* vertex adjacent twice to same pole? impossible, poles distinct */ }
-    mate[h]=o;mate[o]=h; match(h+1); mate[h]=mate[o]=-1; }
+    mate[h]=o;mate[o]=h;
+    if(SYM){ int bad=0; int es[2]={e1,e2}; for(int q=0;q<2&&!bad;q++){int e=es[q]; if(e<k)continue; int last=-1; for(int i=0;i<4;i++){int m2=mate[4*e+i]; if(m2<0)continue; if(m2<last){bad=1;break;} last=m2;} }
+      if(bad){mate[h]=mate[o]=-1;continue;} }
+    match(h+1); mate[h]=mate[o]=-1; }
 }
-int main(int c,char**v){ k=atoi(v[1]); l=atoi(v[2]); if(c>3)ALLOWINTRA=atoi(v[3]); E=k+l; NH=4*E; memset(mate,-1,sizeof mate); match(0);
+int main(int c,char**v){ k=atoi(v[1]); l=atoi(v[2]); if(c>3)ALLOWINTRA=atoi(v[3]); if(getenv("SYM"))SYM=1; E=k+l; NH=4*E; memset(mate,-1,sizeof mate); match(0);
   printf("k=%d l=%d matchings=%lld robustly-unique=%lld\n",k,l,nmatch,found); }

@@ -91,3 +91,37 @@ que vale 3, 5, 7, 7, 7, 7, 7, 11, 11, 11, 11 para n = 8..18. Coincide con los m�
 **Consecuencia.** Existe un par {1,1} rígido ⇔ existe un enchufe de un tramo ⇔ existe un par {1,1} rígido con corte de 2 aristas (pegando dos copias). Si m₀ y n₀ son los órdenes mínimos, m₀ ≤ n₀ ≤ 2m₀. La enumeración de `plug1.c` (que admite la cuerda 0–(m−1)) es por sí sola una prueba independiente de que no hay pares {1,1} rígidos con n ≤ 14.
 
 **Por qué esto no cierra el problema (el regreso).** Sea X un enchufe de un tramo con tramo ab, y D un dispositivo de dos puertos (grado 3 en los puertos, 4 en el resto) pegado a a y b por un corte de 2 aristas. Entonces hp(X + D) = hp(D): D se recorre por un único camino, y X queda cubierto por dos caminos x…a, b…y, que con ab dan un camino hamiltoniano con s, es decir P; la otra cobertura x…b, a…y no existe. Así que X + D es un enchufe (y Sheehan es falsa) solo si D ya lo era. Tomar D = X da otro enchufe de un tramo del doble de tamaño, sin fin. Cerrar la cadena en anillo crea cortes de 4 aristas y aparecen recorridos que la rigidez no controla: coberturas {u₁…w₁, u₂…w₂} y caminos hamiltonianos entre puertos cruzados; un anillo de k copias tiene al menos k ciclos hamiltonianos. Lo que la rigidez sí controla: caminos u_i…w_i (únicos), la cobertura {u₁…w₂, w₁…u₂} (única) y la cobertura {u₁…u₂, w₁…w₂} (no existe).
+
+## Intento (2026-11-21): ¿un enchufe de un tramo refuta Sheehan? No se ha conseguido
+
+Sea T = Γ un par {1,1} rígido con un único ciclo hamiltoniano, visto como pieza con cuatro polos u₁, w₁, u₂, w₂ (grado 3; les falta una arista). Un ciclo hamiltoniano de un grafo mayor recorre T en un **estado**: un camino hamiltoniano de T entre dos polos, o una cobertura de T por dos caminos con los cuatro polos como extremos.
+
+**Lo que la rigidez controla (el «perfil»).**
+- a = camino u₁…w₁: exactamente 1. b = camino u₂…w₂: exactamente 1.
+- Y = cobertura {u₁…w₂, w₁…u₂}: exactamente 1 (con S da un ciclo hamiltoniano que contiene S, o sea H).
+- Z = cobertura {u₁…u₂, w₁…w₂}: 0 (con S daría H, pero H − S no tiene esa forma).
+
+**Lo que no controla.** X = cobertura {u₁…w₁, u₂…w₂}, y los cuatro caminos cruzados u₁…u₂, u₁…w₂, w₁…u₂, w₁…w₂.
+
+**Proposición (no hay construcción «tipo doblado»).** Sea N un grafo 4-regular formado por k copias de T y un emparejamiento perfecto de los 4k polos. El número de ciclos hamiltonianos de N no puede valer 1 como consecuencia del perfil solo.
+
+*Demostración.* El 4-ciclo C₄ = u₁w₁u₂w₂ tiene el mismo perfil: a = b = Y = 1, Z = 0 (y además X = 1 y dos caminos cruzados). Si se sustituye cada copia por C₄, N se convierte en un multigrafo cúbico N₀, y el número de ciclos hamiltonianos de N₀ es el mismo polinomio en los estados, evaluado en los valores de C₄. Por el teorema de Smith, cada arista de un multigrafo cúbico está en un número par de ciclos hamiltonianos, así que N₀ no tiene exactamente uno. ∎
+
+Lo mismo vale si N deja dos polos libres (para construir un enchufe): se añade la arista entre ellos y se aplica Smith a esa arista. Con **un** vértice extra de grado 4, o dos adyacentes, el argumento sigue valiendo por el lema de la piruleta de Thomason (todos los grados impares salvo los dos extremos de la arista inicial). Con más vértices extra no hay argumento, y se buscó por ordenador.
+
+**Búsqueda (`src/c/v3/net11.c`).** Redes de k copias de T y l vértices extra de grado 4, unidos por un emparejamiento perfecto de las 4(k+l) semiaristas (grafo simple). Se pide exactamente un ciclo hamiltoniano con todos los estados en {a, b, Y} y ninguno que use un estado no controlado.
+
+| (k, l) | emparejamientos | redes válidas |
+|---|---|---|
+| (1,0) (1,1) (2,0) | 2, 24, 60 | 0 |
+| (2,1) (3,0) | 3 744, 6 040 | 0 |
+| (2,2) (3,1) (4,0) | 316 800, 862 560, 1 190 672 | 0 |
+| (1,4) (2,3) (3,2) | 7 962 624, 53 084 160, 170 323 200 | 0 |
+
+**El caso k = 1 es circular.** Una pieza R de grado 4 que cierre una sola copia de T necesita tener un único estado; entonces R + C₄ sería un grafo con un único ciclo hamiltoniano, cuatro vértices de grado 3 en un cuadrilátero y el resto de grado 4: otro par rígido de peso 4.
+
+**Contracción del tramo.** X/s es un enchufe si y solo si X − a y X − b no tienen camino hamiltoniano de x a y. Con N₀ = caminos de X que evitan s y N_a, N_b los de X − a, X − b (`src/c/v3/contr1.c`, m ≤ 11): no hay relación de paridad módulo 2 entre los seis tipos de paso por el vértice contraído; N_a + N_b nunca vale 1, pero ese enunciado en general implicaría Sheehan, así que no es un lema demostrable por separado. N₀ = 0 no implica N_a + N_b = 0.
+
+**Relajación a multigrafos.** Permitiendo cuerdas dobles en F no aparece ningún enchufe de un tramo con m ≤ 13 (202 944 132 lados en m = 13), así que no hay ejemplos con los que ensayar construcciones.
+
+**Conclusión.** Sigue abierto si un enchufe de un tramo da un contraejemplo a Sheehan. Cualquier demostración tiene que usar información de Γ que no está en el perfil (por ejemplo, modificar Γ por dentro), o piezas auxiliares con seis o más elementos.

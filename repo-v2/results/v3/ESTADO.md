@@ -1,6 +1,6 @@
 # Estado de la investigación (v3) — nota para retomar
 
-Fecha de la última actualización: 2026-10-22. Rama `v3-investigacion`, último commit de esta
+Fecha de la última actualización: 2026-11-21. Rama `v3-investigacion`, último commit de esta
 nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 
 ## 1. Qué está demostrado (en el paper, `paper/paper_en_v2.tex`)
@@ -15,7 +15,11 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 - **Teorema 8.13 (patrón {1,1})**: (a) no hay pares rígidos con n ≤ 15 (cómputo); (b) si Γ tiene un
   corte de 2 aristas, o Sheehan es falsa o n ≥ 30; (c) si Sheehan se cumple, un par rígido de orden
   ≤ 29 no tiene corte de 2 aristas.
-- **Observación 8.14**: el patrón {1,1} para todo n sigue abierto.
+- **Prop. `prop:rigidplug`** (2026-11-21): todo par {1,1} rígido es él mismo un enchufe de un tramo
+  (puertos u₂, w₂). Por tanto: existe par {1,1} rígido ⇔ existe enchufe de un tramo, con o sin
+  corte, y m₀ ≤ n₀ ≤ 2m₀. El caso «sin corte» deja de ser un caso aparte.
+- **Observación 8.14**: el patrón {1,1} para todo n sigue abierto; equivale a la existencia de
+  enchufes de un tramo.
 
 ## 2. Evidencia computacional (no es demostración para todo n)
 
@@ -36,7 +40,8 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 - **Sheehan** para d = 4 (el caso 4-regular). Es equivalente a los resultados de §1; por la
   literatura (Haxell–Seamone–Verstraëte, Thomassen, Brinkmann–De Pauw), los métodos conocidos no
   llegan a d = 4 (ver `CORTES-11.md` y la conversación original).
-- **{1,1} para todo n**: falta excluir pares rígidos sin corte de 2 aristas con n ≥ 16.
+- **{1,1} para todo n**: equivale a que no existan enchufes de un tramo (ver `CORTES-11.md`,
+  actualización). Falta decidir si un enchufe de un tramo da un contraejemplo a Sheehan.
 - **Plugs con s_W = 0 para todo m**: sin cota universal; la comprobación llega hasta m = 15.
 - **Hipótesis refutada**: «todo Q con hp ≥ 2 tiene un camino que difiere de P por un circuito
   alternante de 4 aristas» es falsa (contraejemplos con m = 8, mínimo 6).

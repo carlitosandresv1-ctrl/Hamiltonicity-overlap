@@ -81,3 +81,13 @@ que vale 3, 5, 7, 7, 7, 7, 7, 11, 11, 11, 11 para n = 8..18. Coincide con los m�
 
 - **Existencia de enchufes de un tramo.** No se sabe si su existencia equivale a refutar Sheehan. Pegar un enchufe de un tramo consigo mismo da un par {1,1} rígido con un único ciclo hamiltoniano, pero con cuatro vértices de grado 3, no 4-regular. Contraer el tramo da un grafo con solo dos vértices de grado 3, pero puede crear caminos «incompatibles», que es el mismo obstáculo de la Observación `rem:ports`.
 - **Pares sin cortes de 2 aristas.** Ahí el mínimo de ciclos buenos crece: 7, 7, 11, 15, 15, 15, 19 para n = 8..14 (`nocut11_n8_14.txt`). Es solo una tendencia.
+
+## Actualización (2026-11-21): el caso sin corte no es un caso aparte
+
+**Proposición (`prop:rigidplug` en el paper).** Si (F, H) es un par {1,1} rígido de n vértices, entonces Γ mismo, con puertos x = u₂, y = w₂, camino P = H − u₂w₂ y tramo s = u₁w₁, es un enchufe de un tramo de n vértices con los puertos adyacentes. No se supone ni corte ni Sheehan.
+
+*Demostración.* (E(Γ) ∖ E(P)) ∪ {s} = F es un 2-factor. Un camino hamiltoniano Q entre u₂ y w₂ no usa la arista u₂w₂, así que Q + u₂w₂ es un ciclo hamiltoniano que contiene u₂w₂, y por el Lema `lem:oneone` es H. Luego Q = P. ∎
+
+**Consecuencia.** Existe un par {1,1} rígido ⇔ existe un enchufe de un tramo ⇔ existe un par {1,1} rígido con corte de 2 aristas (pegando dos copias). Si m₀ y n₀ son los órdenes mínimos, m₀ ≤ n₀ ≤ 2m₀. La enumeración de `plug1.c` (que admite la cuerda 0–(m−1)) es por sí sola una prueba independiente de que no hay pares {1,1} rígidos con n ≤ 14.
+
+**Por qué esto no cierra el problema (el regreso).** Sea X un enchufe de un tramo con tramo ab, y D un dispositivo de dos puertos (grado 3 en los puertos, 4 en el resto) pegado a a y b por un corte de 2 aristas. Entonces hp(X + D) = hp(D): D se recorre por un único camino, y X queda cubierto por dos caminos x…a, b…y, que con ab dan un camino hamiltoniano con s, es decir P; la otra cobertura x…b, a…y no existe. Así que X + D es un enchufe (y Sheehan es falsa) solo si D ya lo era. Tomar D = X da otro enchufe de un tramo del doble de tamaño, sin fin. Cerrar la cadena en anillo crea cortes de 4 aristas y aparecen recorridos que la rigidez no controla: coberturas {u₁…w₁, u₂…w₂} y caminos hamiltonianos entre puertos cruzados; un anillo de k copias tiene al menos k ciclos hamiltonianos. Lo que la rigidez sí controla: caminos u_i…w_i (únicos), la cobertura {u₁…w₂, w₁…u₂} (única) y la cobertura {u₁…u₂, w₁…w₂} (no existe).

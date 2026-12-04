@@ -1,6 +1,6 @@
 # Cambios de la versión 3 del artículo (sobre `paper/paper_en_v2.tex`)
 
-El PDF no se ha recompilado todavía: `paper/paper_en_v2.pdf` corresponde al texto anterior.
+El PDF `paper/paper_en_v2.pdf` está recompilado con el texto actual (4 dic 2026). Último cambio: la Observación `rem:nogo` cubre ahora las redes de hasta 7 piezas (antes 6); ver `CORTES-11.md`.
 
 ## Resultados nuevos
 

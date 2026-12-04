@@ -34,7 +34,8 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
   `results/v3/plug1_m15.txt`; m = 15 son 11 599 922 665 lados, hp mínimo 6). Por la Prop.
   `prop:rigidplug` esto prueba por separado que no hay pares {1,1} rígidos con n ≤ 15.
 - Redes de copias de un par rígido más vértices extra (`src/c/v3/net11.c`): ninguna red de hasta
-  6 elementos da unicidad a partir de lo que la rigidez controla (Obs. `rem:nogo` del paper).
+  7 elementos da unicidad a partir de lo que la rigidez controla (Obs. `rem:nogo` del paper, que
+  todavía dice 6; el caso de 7 está en `CORTES-11.md` y `results/v3/net7_43.txt`, `net7_52.txt`).
 - Enchufes con s_W = 0 (clases Z y B): ninguno con hp = 1 para m ≤ 15. Mínimos de caminos
   hamiltonianos 6, 8, 10, 12, 12, 12, 12, 16, 18, 24, 24, 24 para m = 5..15
   (`results/v3/plug_s0_classes_m5_13.txt`, `results/v3/plug_s0_classes_m15.txt`).

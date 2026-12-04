@@ -122,8 +122,11 @@ Lo mismo vale si N deja dos polos libres (para construir un enchufe): se añade 
 | (1,5) (2,4) (3,3) (4,2), con `SYM=1` | 802, 57 384, 3 800 250, 180 103 280 | 0 |
 | (1,6) (2,5) (3,4), con `SYM=1` | 25 416, 1 416 820, 77 423 760 | 0 |
 | (4,3), con `SYM=1`, repartido en 27 trozos (`FIRST`) | 3 614 901 360 | 0 |
+| (5,2), con `SYM=1`, 18 clases de simetría (`FIRST`, `SECOND`) | 138 886 874 400 | 0 |
 
-Con `SYM=1` se cuenta un solo representante por permutación de las semiaristas de cada vértice extra (los recuentos coinciden con los anteriores divididos por 24^l en (2,2), (3,1), (2,3) y (1,4)). Con 6 piezas, los casos (6,0) y (5,1) no se calcularon: los cubren Smith y Thomason. Con 7 piezas están hechos (1,6), (2,5), (3,4) y (4,3); falta (5,2), y (6,1), (7,0) los cubren Thomason y Smith. El caso (4,3) se repartió según la pareja de la semiarista 0 (variable `FIRST` de `net11.c`); el mismo reparto aplicado a (3,3) reproduce los 3 800 250 emparejamientos.
+Con `SYM=1` se cuenta un solo representante por permutación de las semiaristas de cada vértice extra (los recuentos coinciden con los anteriores divididos por 24^l en (2,2), (3,1), (2,3) y (1,4)). Con 6 piezas, los casos (6,0) y (5,1) no se calcularon: los cubren Smith y Thomason. Con 7 piezas están hechos (1,6), (2,5), (3,4), (4,3) y (5,2); (6,1) y (7,0) los cubren Thomason y Smith. **El caso de 7 piezas queda cerrado: ninguna red válida.** El caso (4,3) se repartió según la pareja de la semiarista 0 (variable `FIRST` de `net11.c`); el mismo reparto aplicado a (3,3) reproduce los 3 800 250 emparejamientos.
+
+El caso (5,2) se redujo por simetría (`results/v3/net7_52.txt`). Las copias de T son intercambiables, cada una tiene un grupo de Klein sobre sus polos que conserva el perfil, y los dos vértices extra son intercambiables. Fijando las parejas de las semiaristas 0 y 1 (`FIRST`, `SECOND`) quedan 18 clases representantes, cada una con su multiplicidad `mult`; el total es Σ mult · emparejamientos = 138 886 874 400, de los que se recorrieron 14 880 341 760. Las clases grandes se partieron además en trozos con `MOD`/`REM` (reparto por la tercera pareja). Comprobaciones: las clases simétricas dan recuentos iguales; en (3,3) las sumas sobre `SECOND` reproducen los totales por `FIRST`; los trozos `MOD` de (2,5) suman 1 416 820. `net11.c` lleva también una poda nueva (un vértice extra solo usa su primera semiarista libre), que no cambia los recuentos de (1,5)…(3,4). No hay un recuento independiente del total de (5,2).
 
 **El caso k = 1 es circular.** Una pieza R de grado 4 que cierre una sola copia de T necesita tener un único estado; entonces R + C₄ sería un grafo con un único ciclo hamiltoniano, cuatro vértices de grado 3 en un cuadrilátero y el resto de grado 4: otro par rígido de peso 4.
 
@@ -131,4 +134,4 @@ Con `SYM=1` se cuenta un solo representante por permutación de las semiaristas 
 
 **Relajación a multigrafos.** Permitiendo cuerdas dobles en F no aparece ningún enchufe de un tramo con m ≤ 13 (202 944 132 lados en m = 13), así que no hay ejemplos con los que ensayar construcciones.
 
-**Conclusión.** Sigue abierto si un enchufe de un tramo da un contraejemplo a Sheehan. Cualquier demostración tiene que usar información de Γ que no está en el perfil (por ejemplo, modificar Γ por dentro), o redes con siete o más elementos.
+**Conclusión.** Sigue abierto si un enchufe de un tramo da un contraejemplo a Sheehan. Cualquier demostración tiene que usar información de Γ que no está en el perfil (por ejemplo, modificar Γ por dentro), o redes con ocho o más elementos.

@@ -216,3 +216,15 @@ Esto contesta la pregunta que quedaba abierta en la sección anterior. La constr
 - La Observación `rem:nogo` sigue siendo cierta (ninguna red de hasta 7 piezas de grado 4), pero la salida no era ni «información fuera del perfil» ni «ocho piezas»: era usar un anfitrión con vértices de grado 3 y triángulos.
 - El recíproco (Sheehan falsa ⇒ existe un par {1,1} rígido) no está demostrado: la {4}-semilla que [BDP] sacan de un contraejemplo tiene grados 3 y 2 en s, t, y no es un enchufe de un tramo.
 - El Problema 4 del paper (¿Sheehan ⇒ ov(n) ≥ 5?) queda reducido a los patrones con s ≤ 4 y al menos dos tramos distintos de {1,1}.
+
+## Actualización (2026-12-04, tercera): los patrones {1,k} también caen
+
+**Corolario (`cor:pattern1k`, 8.18 del paper).** Sea k ≥ 2. Un par rígido con patrón {1,k} de n vértices da un enchufe de un tramo de n − k + 1 o de n − k − 1 vértices. Por tanto, si Sheehan se cumple, no hay pares rígidos con patrón {1,k}; en particular ni {1,2} ni {1,3}.
+
+*Demostración.* Sea uw el tramo unitario y p₀…p_k el largo. Todo ciclo hamiltoniano contiene H∖F (aristas protegidas) y el tramo largo (sus vértices interiores tienen grado 2), luego contiene H − uw y es H: Γ tiene un único ciclo hamiltoniano.
+- Si p₀p_k no es arista de Γ: X = Γ sin p₁…p_{k−1} más la arista p₀p_k. Un camino hamiltoniano de p₀ a p_k no usa esa arista, y con el tramo largo da un ciclo de Γ, o sea H. El 2-factor es F con el tramo sustituido por p₀p_k.
+- Si p₀p_k es arista: es de F, y C = p₀…p_kp₀ es una componente de F unida al resto solo por dos aristas de H, p₀q₀ y p_kq_k. Y = Γ − C tiene un único camino hamiltoniano de q₀ a q_k y F∖C es su 2-factor. ∎
+
+**Comprobación** (`src/python/v3/test_1k.py`, `results/v3/test_1k.txt`): en los 2 488 pares con k ∈ {2,3}, 7 ≤ n ≤ 10 y el tramo unitario en 01, X (o Y) es un lado de un tramo y su número de caminos entre puertos es el número de ciclos hamiltonianos de Γ.
+
+**Por qué no sigue.** Un enchufe de un tramo tiene peso 4 (cuatro unidades de grado que faltan), justo lo que absorbe un empalme. Los patrones que quedan, {2,2}, {1,1,1}, {1,1,2} y {1,1,1,1}, tienen peso 6 u 8: al quitar un tramo sobran vértices de grado bajo. Además {2,2}, {1,1,2} y {1,1,1,1} tienen pares rígidos con n ≤ 8, así que cualquier argumento debe usar n ≥ 9.

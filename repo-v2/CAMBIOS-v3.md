@@ -44,3 +44,10 @@ El PDF `paper/paper_en_v2.pdf` está recompilado con el texto actual (4 dic 2026
 - **Obs. 8.18 y 8.20, problema abierto 4 y resumen.** Actualizados: {1,1} queda resuelto bajo Sheehan; siguen abiertos el recíproco, la exclusión sin Sheehan y los demás patrones con dos o más tramos.
 - **Intento negativo.** Modificaciones locales de un lado (`src/c/v3/inner1.c`, `results/v3/inner1_m6_12.txt`): ninguna se expresa con lo que la hipótesis controla. Está solo en `CORTES-11.md`.
 - El PDF tiene 33 páginas.
+
+## 2026-12-04 (tercera parte): patrones {1,k}
+
+- **Corolario 8.18, `cor:pattern1k` (nuevo).** Un par rígido con patrón {1,k}, k ≥ 2, da un enchufe de un tramo al quitar el tramo largo; por el Teorema 8.17, Sheehan excluye {1,2} y {1,3}. Comprobación en `src/python/v3/test_1k.py`.
+- **Numeración.** La Obs. `rem:nogo` pasa a 8.19, el teorema del patrón {1,1} a 8.20 y su observación a 8.21.
+- **Problema abierto 4 y resumen.** Quedan los patrones {2,2}, {1,1,1}, {1,1,2} y {1,1,1,1}.
+- El PDF tiene 34 páginas.

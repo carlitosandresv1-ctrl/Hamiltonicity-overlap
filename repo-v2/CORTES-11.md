@@ -135,3 +135,36 @@ El caso (5,2) se redujo por simetría (`results/v3/net7_52.txt`). Las copias de 
 **Relajación a multigrafos.** Permitiendo cuerdas dobles en F no aparece ningún enchufe de un tramo con m ≤ 13 (202 944 132 lados en m = 13), así que no hay ejemplos con los que ensayar construcciones.
 
 **Conclusión.** Sigue abierto si un enchufe de un tramo da un contraejemplo a Sheehan. Cualquier demostración tiene que usar información de Γ que no está en el perfil (por ejemplo, modificar Γ por dentro), o redes con ocho o más elementos.
+
+## Actualización (2026-12-04): los pares sin corte se explican por la expansión en rombo
+
+**Observación de partida.** En todos los pares sin corte de 2 aristas que alcanzan el mínimo de ciclos buenos para n = 9, 12, 13, 14 (`nocut11_n8_14.txt`), cada tramo a(a+1) lleva las dos cuerdas (a−1)(a+1) y a(a+2): los vértices a−1, a, a+1, a+2 forman un **rombo** (K₄ menos la arista (a−1)(a+2)). En n = 8, 10, 11 hay además otros mínimos sin rombos, pero siempre hay alguno con dos.
+
+**Expansión en rombo.** Sea (F′, H′) un par {1,1} de m vértices y pq uno de sus tramos. Se añaden dos vértices u, w; en H′ se sustituye pq por el camino p–u–w–q, y en F′ se sustituye pq por el camino p–w–u–q. Sale un par {1,1} de m + 2 vértices con el tramo uw en lugar de pq. Expandiendo los dos tramos se obtiene un par (F, H) de n = m + 4 vértices.
+
+**Proposición.** Sea N_SS el número de ciclos hamiltonianos de Γ′ = F′ ∪ H′ que contienen los dos tramos. Para la expansión doble Γ = F ∪ H:
+
+1. todo ciclo hamiltoniano de Γ contiene los dos tramos (el par está en la clase en la que falla C3);
+2. #HC(Γ) = 4·N_SS, y el número de ciclos buenos es 4·N_SS − 1;
+3. Γ tiene un corte de 2 aristas si y solo si Γ′ tiene un corte de 2 aristas que no usa ningún tramo.
+
+*Demostración.* Los vecinos de u son p, w, q, y los de w son p, u, q. (1) Un ciclo que no use uw pasa por p–u–q y por p–w–q, que forman un 4-ciclo: imposible. (2) Un ciclo hamiltoniano contiene uw y sale de {u, w} hacia p y hacia q, uno por cada lado; así que recorre el rombo como p–u–w–q o como p–w–u–q. Contraer ese camino a la arista pq da un ciclo hamiltoniano de Γ′ por pq, y cada uno de estos se levanta de 2 maneras por rombo. Como todos los ciclos contienen S, el único que conserva las aristas no compartidas de H es H; los demás son buenos. (3) Un corte de 2 aristas no puede separar los vértices de un rombo (haría falta que pq fuera un puente de Γ′, y H′ pasa por pq), así que sus aristas están fuera de los rombos y es un corte de Γ′ que no usa los tramos; el recíproco es inmediato. ∎
+
+Comprobado en Python sobre 300 pares aleatorios y 12 pares con corte (`src/python/v3/test_rombo.py`).
+
+**Consecuencia.** Sea ν(m) el mínimo de N_SS entre los pares de m vértices sin corte de 2 aristas fuera de los tramos, y μ(m) el mínimo entre todos los pares. El mínimo de ciclos buenos entre los pares sin corte de n vértices es ≤ 4·ν(n − 4) − 1. Con `src/c/v3/nss11.c` (`results/v3/nss11_m4_15.txt`):
+
+| m | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pares | 1 | 2 | 7 | 36 | 232 | 1 778 | 15 361 | 147 684 | 1 565 303 | 18 141 088 | 228 252 646 | 3 098 734 688 |
+| μ(m), todos los pares | 2 | 2 | 3 | 4 | 4 | 4 | 4 | 6 | 6 | 6 | 6 | 6 |
+| ν(m), sin corte fuera de S | 2 | 2 | 3 | 4 | 4 | 4 | 5 | 7 | 8 | 8 | 8 | 8 |
+| 4·ν(m) − 1, en n = m + 4 | 7 | 7 | 11 | 15 | 15 | 15 | 19 | 27 | 31 | 31 | 31 | 31 |
+
+Los recuentos de pares coinciden con los de `near111`. Para n = 8..14 la cota 4·ν(n−4) − 1 **coincide con el mínimo exacto** 7, 7, 11, 15, 15, 15, 19 de `nocut11_n8_14.txt`. Para n = 15 da 27, compatible con «ningún par sin corte tiene menos de 24» (`nocut11_n15_cap24.txt`); no está comprobado que el mínimo sea 27. Para n = 16, 17, 18, 19 da la cota superior 31. (m = 14 y m = 15 se calcularon por posición del segundo tramo y se sumaron.)
+
+**Lo que significa.**
+- La tendencia creciente del mínimo sin corte no es un fenómeno independiente: es el crecimiento de ν(m), es decir, del número mínimo de ciclos hamiltonianos por los dos tramos. Y «N_SS ≥ 2 siempre» es exactamente la afirmación C1, que es tan difícil como Sheehan. La línea «pares sin corte» desemboca en C1.
+- C1 queda comprobada hasta m = 15 (antes 13), y en versión cuantitativa: μ(m) = 6 para m = 11..15. Ni μ ni ν crecen de m = 12 a m = 15: con estos datos no se puede decir que sigan creciendo.
+- Una expansión en rombo nunca es rígida (4·N_SS − 1 ≥ 3): un tramo con sus dos cuerdas cortas siempre da un ciclo bueno local.
+- Sigue sin haber argumento que acote ν(m) o μ(m) por debajo para todo m.

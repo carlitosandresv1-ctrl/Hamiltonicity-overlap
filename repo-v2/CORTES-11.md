@@ -168,3 +168,51 @@ Los recuentos de pares coinciden con los de `near111`. Para n = 8..14 la cota 4�
 - C1 queda comprobada hasta m = 15 (antes 13), y en versión cuantitativa: μ(m) = 6 para m = 11..15. Ni μ ni ν crecen de m = 12 a m = 15: con estos datos no se puede decir que sigan creciendo.
 - Una expansión en rombo nunca es rígida (4·N_SS − 1 ≥ 3): un tramo con sus dos cuerdas cortas siempre da un ciclo bueno local.
 - Sigue sin haber argumento que acote ν(m) o μ(m) por debajo para todo m.
+
+## Intento acotado (2026-12-04): modificar un lado por dentro. Resultado negativo
+
+Sea X un lado de un tramo (camino P de x a y, tramo s = ab interior, 2-factor F con F ∩ P = {s}); x, y, a, b tienen grado 3 y el resto grado 4. Se probaron las modificaciones locales que dejan un grafo 4-regular o con solo dos vértices de grado 3 (`src/c/v3/inner1.c`, m = 6..12, 8 563 035 lados; `results/v3/inner1_m6_12.txt`). Notación: N_s = caminos hamiltonianos x…y que contienen s, p_uv = caminos hamiltonianos de u a v, c₁ = coberturas {x…y, a…b}, c₂ = {x…a, y…b}, c₃ = {x…b, y…a}, hc = ciclos hamiltonianos de X.
+
+| modificación | resultado | recuento |
+|---|---|---|
+| A: vértice nuevo unido a x, y, a, b | 4-regular | hp + p_ab + p_xa + p_xb + p_ya + p_yb ciclos |
+| B: añadir la arista xy (puertos no adyacentes) | grado 3 solo en a, b | hc + hp ciclos; p_ab + N_s caminos a…b |
+| C: añadir xa, yb (o xb, ya) | 4-regular | hc + p_xa + p_yb + c₁ + c₃ ciclos |
+| contraer s (hecho antes) | grado 3 solo en x, y | N_s + N_a + N_b caminos |
+
+**Qué controla hp = 1.** Solo N_s = 1 y N₀ = 0. La única relación exacta entre las cantidades es N_s = c₂ + c₃ (quitar s de un camino da una cobertura, y al revés); no hay ninguna otra relación lineal módulo 2 entre N_s, N₀, los cinco p, las tres c y hc (comprobado sobre todos los lados de m = 8..12). Todas las modificaciones dependen de cantidades fuera de ese control (hc, p_ab, los caminos cruzados, c₁).
+
+**Datos.** Entre los lados de hp bajo (hp ≤ 8), las cantidades no controladas no son pequeñas y no bajan con m: para m = 8..12, la modificación A da al menos 36, 36, 48, 60, 80 ciclos, y hc vale al menos 4, 4, 8, 8, 8. hc = 0 sí ocurre (2 lados con m = 9 y hp = 12; 16 con m = 10 y hp ≥ 16), pero con hp grande: no hay relación entre hp y hc.
+
+**Lo único que queda en limpio (modificación B).** Si X es un enchufe de un tramo con puertos no adyacentes y **sin ciclo hamiltoniano**, entonces X + xy tiene un único ciclo hamiltoniano y es un par rígido de un tramo, así que por el Teorema `thm:onestretch` Sheehan es falsa. Recíprocamente, un par rígido de un tramo menos una arista de H distinta de s es un enchufe de ese tipo. Es decir: Sheehan ⇔ todo enchufe de un tramo con puertos no adyacentes tiene un ciclo hamiltoniano. La distancia entre «existe un enchufe de un tramo» y «Sheehan es falsa» es exactamente hc(X) (y, con puertos adyacentes, los ciclos que evitan xy), y la hipótesis no dice nada sobre ella.
+
+**Conclusión.** Se aplica el criterio de parada: ninguna modificación local se expresa con lo que la hipótesis controla. La línea queda cerrada sin resultado positivo. La tabla de m = 7 (hp, hc) coincide con una fuerza bruta en Python.
+
+## Actualización (2026-12-04): un enchufe de un tramo SÍ refuta Sheehan (vía Brinkmann–De Pauw)
+
+**Teorema (`thm:plugsheehan`, Teorema 8.17 del paper; el lema de empalme es `lem:splice`, 8.16).** Si existe un enchufe de un tramo de m vértices, existe un grafo 4-regular simple con un único ciclo hamiltoniano, de 127 + 55m vértices. Por tanto, si Sheehan se cumple, no hay enchufes de un tramo y, por la Prop. `prop:rigidplug`, **no hay pares rígidos con patrón {1,1} para ningún n**.
+
+Esto contesta la pregunta que quedaba abierta en la sección anterior. La construcción no es nuestra: es la de Brinkmann y De Pauw, *Uniquely hamiltonian graphs for many sets of degrees*, DMTCS 26:3 (2024), arXiv:2304.08946 (`bdp24` en el paper). Lo nuevo es observar que un enchufe de un tramo es una {4}-semilla suya.
+
+**Sus definiciones.** Un *H-plugin* es (P, s, t, v) tal que P − v tiene un único camino hamiltoniano de s a t; es *fuerte* si además P no tiene ninguno. *Empalmar* una arista xy de G (x de grado 3, con vecinos y, x₁, x₂) con P es borrar x, unir x₁ a s y x₂ a t, e identificar v con y.
+
+**Lema 3.1 de [BDP].** Si G tiene un único ciclo hamiltoniano C, xy ∉ C, y se cumple (i) G − y no es hamiltoniano, o (ii) xy está en un triángulo, o (iii) P es fuerte, entonces el empalme tiene un único ciclo hamiltoniano. La demostración solo usa que P − v tiene un único camino s…t: un ciclo del empalme cruza P (a) por un camino hamiltoniano de P − v de s a t (da el único ciclo), (b) por un camino hamiltoniano de P de v a s o a t (daría un ciclo de G con xy), o (c) por un camino hamiltoniano de P de s a t que pasa por v (daría un ciclo de G − y; excluido por (i)–(iii)). El Corolario 3.2 es la versión para caminos, con el caso extra (iv) y ∈ {s, t}.
+
+**Nuestro enchufe es un plugin débil con los grados justos.** Sea X un enchufe de un tramo (puertos x, y, tramo ab) y W = X más un vértice v unido a a y b. X = W − v tiene un único camino hamiltoniano de x a y, así que (W, x, y, v) es un H-plugin. Al empalmarlo en una arista con los dos extremos de grado 3, todos los vértices de la copia quedan de grado 4: x e y pasan de 3 a 4 por las aristas a x₁, x₂; a y b pasan de 3 a 4 por v; v queda con 2 + 2. (Si el tramo está en un extremo, a = x tiene grado 2 y gana dos.) No hace falta nada sobre los recuentos que la rigidez no controla. Tampoco la 3-conexidad que pide su definición de semilla: solo sirve para que el resultado sea 3-conexo, no para la unicidad.
+
+**La cadena (Lema 3.5, Lema 3.6 y Teorema 3.7 de [BDP]).**
+1. P⁻ es el grafo de Fleischner de 15 vértices: el ciclo 1…15 más 5–11, 6–15, 1–10, el triángulo 3–8–13 y 2–4, 7–9, 12–14. Tiene dos ciclos hamiltonianos y un único camino hamiltoniano de 1 a 15. Se empalma W en cinco aristas: (x, y) = (10, 1) y (6, 15), caso (iv); y 2–4, 7–9, 12–14, que están en triángulos, caso (ii). Queda un grafo Q con un único camino hamiltoniano de 1 a 15, que no usa 5–11; 5 y 11 tienen grado 3 y el resto 4.
+2. Se quita la arista 1–15 y se añade v′ unido a 5 y 11: es un plugin **fuerte** P^str (un camino por v′ daría un camino de Q con 5–11), con 10 + 5m vértices sin contar v′.
+3. Dos copias de P⁻ pegadas por un vértice cúbico (el 5) dan un grafo de 28 vértices con un único ciclo hamiltoniano, 6 vértices de grado 4 y 22 de grado 3, cuyas aristas fuera del ciclo en los vértices cúbicos forman un emparejamiento de 11 aristas. Se empalma P^str en las 11: por (iii) el ciclo sigue siendo único, y todos los grados son 4. Vértices: 28 − 11 + 11(10 + 5m) = 127 + 55m.
+
+**Comprobación (`src/python/v3/bdp/`, `results/v3/bdp_seed_check.txt`).**
+- `findpm.py`: P⁻ no está dado por aristas en el texto de [BDP] (solo en una figura); se reconstruyó exigiendo sus dos ciclos hamiltonianos y la estructura de grados, y la solución es única.
+- `chain.py`: con W construido a partir de lados de un tramo con hp(X) = h (no enchufes, que no existen con m ≤ 15), el paso 1 da **exactamente h⁵** caminos hamiltonianos de 1 a 15, ninguno por 5–11, en los 20 lados de m = 4, 5, 6 y en 12 lados de m = 7 (h de 2 a 10, tramo interior o en el extremo). El recuento depende solo de hp, como predice la demostración; con h = 1 da 1.
+- `chain3.py`: el anfitrión de 28 vértices tiene un único ciclo hamiltoniano y el emparejamiento de 11 aristas; P^str − v′ tiene h⁵ caminos y P^str ninguno por v′; la construcción completa es 4-regular simple con 127 + 55m vértices.
+- No se contó por fuerza bruta el número de ciclos del grafo final (347 vértices o más); ese paso es el Lema 3.1(iii).
+
+**Qué cambia.**
+- El Teorema `thm:pattern11` puede decir: si Sheehan se cumple, no hay pares rígidos con patrón {1,1} (para todo n, con o sin corte). Las cotas n ≥ 32 y «un par rígido de orden ≤ 31 no tiene corte» quedan superadas.
+- La Observación `rem:nogo` sigue siendo cierta (ninguna red de hasta 7 piezas de grado 4), pero la salida no era ni «información fuera del perfil» ni «ocho piezas»: era usar un anfitrión con vértices de grado 3 y triángulos.
+- El recíproco (Sheehan falsa ⇒ existe un par {1,1} rígido) no está demostrado: la {4}-semilla que [BDP] sacan de un contraejemplo tiene grados 3 y 2 en s, t, y no es un enchufe de un tramo.
+- El Problema 4 del paper (¿Sheehan ⇒ ov(n) ≥ 5?) queda reducido a los patrones con s ≤ 4 y al menos dos tramos distintos de {1,1}.

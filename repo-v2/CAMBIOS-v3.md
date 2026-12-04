@@ -34,3 +34,13 @@ El PDF `paper/paper_en_v2.pdf` está recompilado con el texto actual (4 dic 2026
 - **Obs. 8.14, `rem:nogo` (nueva).** El doblado no se extiende a dos tramos: sustituyendo cada copia por un cuadrilátero se obtiene un grafo cúbico, y por el teorema de Smith la unicidad nunca se sigue de los cuatro recorridos que la rigidez controla. Búsqueda de redes con vértices extra hasta 6 piezas: ninguna (`src/c/v3/net11.c`).
 - **Enchufes de un tramo, m = 15.** Ninguno entre 11 599 922 665 lados; hp mínimo 6 (`results/v3/plug1_m15.txt`). El Teorema 8.15 (antes 8.13) pasa de n ≥ 30 a n ≥ 32 en (b) y de n ≤ 29 a n ≤ 31 en (c).
 - **Mínimo sin corte en n = 15.** Se añade al paper que ningún par sin corte de 2 aristas tiene menos de 24 ciclos buenos.
+
+## 2026-12-04 (segunda parte): un enchufe de un tramo refuta Sheehan
+
+- **Lema 8.16, `lem:splice` (nuevo).** Lema de empalme de Brinkmann–De Pauw (su Lema 3.1), con demostración.
+- **Teorema 8.17, `thm:plugsheehan` (nuevo).** Un enchufe de un tramo de m vértices da un grafo 4-regular simple con un único ciclo hamiltoniano de 127 + 55m vértices. Por tanto Sheehan ⇒ no hay enchufes de un tramo ni pares {1,1} rígidos para ningún n. Comprobaciones en `src/python/v3/bdp/` y `results/v3/bdp_seed_check.txt`.
+- **Numeración.** La Obs. `rem:nogo` pasa de 8.16 a 8.18 y el teorema del patrón {1,1} a 8.19; su observación a 8.20.
+- **Teorema 8.19 (patrón {1,1}).** Las partes (b) y (c) (corte de 2 aristas, n ≥ 32) se sustituyen por: (b) si Sheehan se cumple, no hay ningún par rígido con patrón {1,1}.
+- **Obs. 8.18 y 8.20, problema abierto 4 y resumen.** Actualizados: {1,1} queda resuelto bajo Sheehan; siguen abiertos el recíproco, la exclusión sin Sheehan y los demás patrones con dos o más tramos.
+- **Intento negativo.** Modificaciones locales de un lado (`src/c/v3/inner1.c`, `results/v3/inner1_m6_12.txt`): ninguna se expresa con lo que la hipótesis controla. Está solo en `CORTES-11.md`.
+- El PDF tiene 33 páginas.

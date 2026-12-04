@@ -1,0 +1,63 @@
+# findpm.py: reconstruction of Fleischner's P^- from its two Hamilton cycles
+T (3, 8, 13) M [(2, 4), (7, 9), (12, 14)]
+# chain.py m k: stage 1 (P^- with five weak plugins W_{a,b}(X)), k sides
+m 4 sides 1
+j 1 hp 2 stage1 paths 32 =h^5 using 5-11: 0 n 30 degs {4: 28, 3: 2}
+bad 0
+m 5 sides 2
+j 2 hp 3 stage1 paths 243 =h^5 using 5-11: 0 n 35 degs {4: 33, 3: 2}
+j 1 hp 3 stage1 paths 243 =h^5 using 5-11: 0 n 35 degs {4: 33, 3: 2}
+bad 0
+m 6 sides 17
+j 2 hp 5 stage1 paths 3125 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 1 hp 5 stage1 paths 3125 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 4 hp 6 stage1 paths 7776 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 3 hp 5 stage1 paths 3125 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 2 hp 5 stage1 paths 3125 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 0 hp 6 stage1 paths 7776 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 2 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 3 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 1 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 2 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 3 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 3 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 2 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 0 hp 6 stage1 paths 7776 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 4 hp 6 stage1 paths 7776 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 1 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+j 1 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 40 degs {4: 38, 3: 2}
+bad 0
+# chain3.py m 0 k: host of Lemma 3.6, strong plugin, degrees of the full construction
+host: n 28 HC 1 degs {3: 22, 4: 6}
+non-cycle edges: 17 matching on cubic: 11 covers all cubic: True others (deg-4 only): True 6
+side j 1 hp 2 | P^str-v paths 32 (h^5=32) | P^str paths through v: 0
+   full construction: n 347 degs {4: 347} expected HC 36028797018963968
+host: n 28 HC 1 degs {3: 22, 4: 6}
+non-cycle edges: 17 matching on cubic: 11 covers all cubic: True others (deg-4 only): True 6
+side j 1 hp 3 | P^str-v paths 243 (h^5=243) | P^str paths through v: 0
+   full construction: n 402 degs {4: 402} expected HC 174449211009120179071170507
+side j 2 hp 3 | P^str-v paths 243 (h^5=243) | P^str paths through v: 0
+   full construction: n 402 degs {4: 402} expected HC 174449211009120179071170507
+host: n 28 HC 1 degs {3: 22, 4: 6}
+non-cycle edges: 17 matching on cubic: 11 covers all cubic: True others (deg-4 only): True 6
+side j 0 hp 6 | P^str-v paths 7776 (h^5=7776) | P^str paths through v: 0
+   full construction: n 457 degs {4: 457} expected HC 6285195213566005335561053533150026217291776
+side j 0 hp 6 | P^str-v paths 7776 (h^5=7776) | P^str paths through v: 0
+   full construction: n 457 degs {4: 457} expected HC 6285195213566005335561053533150026217291776
+side j 1 hp 4 | P^str-v paths 1024 (h^5=1024) | P^str paths through v: 0
+   full construction: n 457 degs {4: 457} expected HC 1298074214633706907132624082305024
+# chain.py 7 12
+m 7 sides 118
+j 5 hp 8 stage1 paths 32768 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 3 hp 7 stage1 paths 16807 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 1 hp 6 stage1 paths 7776 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 4 hp 5 stage1 paths 3125 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 3 hp 6 stage1 paths 7776 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 2 hp 7 stage1 paths 16807 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 0 hp 7 stage1 paths 16807 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 3 hp 6 stage1 paths 7776 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 2 hp 5 stage1 paths 3125 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 0 hp 10 stage1 paths 100000 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 0 hp 8 stage1 paths 32768 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+j 4 hp 4 stage1 paths 1024 =h^5 using 5-11: 0 n 45 degs {4: 43, 3: 2}
+bad 0

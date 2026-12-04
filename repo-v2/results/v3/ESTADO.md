@@ -1,6 +1,6 @@
 # Estado de la investigación (v3) — nota para retomar
 
-Fecha de la última actualización: 2026-11-21. Rama `v3-investigacion`, último commit de esta
+Fecha de la última actualización: 2026-12-04. Rama `v3-investigacion`, último commit de esta
 nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 
 ## 1. Qué está demostrado (en el paper, `paper/paper_en_v2.tex`)
@@ -44,6 +44,8 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 
 ## 3. Lo que queda abierto
 
+- **Resuelto (2026-12-04), Lema 8.16 y Teorema 8.17 del paper (`lem:splice`, `thm:plugsheehan`):** un enchufe de un tramo de m vértices da, por el empalme de Brinkmann–De Pauw, un grafo 4-regular con un único ciclo hamiltoniano de 127 + 55m vértices. Por tanto Sheehan ⇒ no hay pares {1,1} rígidos para ningún n (Teorema 8.19(b)). Ver `CORTES-11.md` (última sección) y `results/v3/bdp_seed_check.txt`. La numeración de §1 es anterior: la Obs. `rem:nogo` es ahora la 8.18 y el teorema del patrón {1,1} el 8.19, cuyas partes (b), (c) antiguas (n ≥ 32) se han sustituido. Siguen abiertos: excluir {1,1} sin Sheehan, el recíproco (¿un contraejemplo a Sheehan da un enchufe de un tramo?) y los demás patrones con dos o más tramos.
+
 - **Sheehan** para d = 4 (el caso 4-regular). Es equivalente a los resultados de §1; por la
   literatura (Haxell–Seamone–Verstraëte, Thomassen, Brinkmann–De Pauw), los métodos conocidos no
   llegan a d = 4 (ver `CORTES-11.md` y la conversación original).
@@ -55,7 +57,7 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 
 ## 4. Cómo reproducir
 
-- Paper: `cd repo-v2/paper && tectonic paper_en_v2.tex` (PDF de 32 páginas).
+- Paper: `cd repo-v2/paper && tectonic paper_en_v2.tex` (PDF de 33 páginas).
 - Plugs con s_W = 0: `cc -O2 -o wcls src/c/v3/wcls.c && CAP=40 ./wcls 13`
   (m = 15 se reparte con `SPLIT=i/8`).
 - Estructura de extremales: `python3 src/python/v3/wcls_struct.py <salida.txt>`.

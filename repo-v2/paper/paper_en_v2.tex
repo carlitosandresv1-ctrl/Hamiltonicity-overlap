@@ -758,7 +758,40 @@ Part (d) accounts for all the small values observed. Let $\mathrm{hp}_{\min}(m)$
 \[
 \mathrm{hp}_{\min}(m)=2,3,4,4,4,4,4,6,6,6,6,6\qquad(m=4,\dots,15),
 \]
-the value $2$ at $m=4$ being attained only by the $K_4$ formed by the path $a\,(a+1)(a+2)(a+3)$, the chords $a(a+2)$, $a(a+3)$, $(a+1)(a+3)$ and the stretch $(a+1)(a+2)$. In particular there is no one-stretch plug with at most $15$ vertices, so if Sheehan's conjecture holds, a rigid pair with pattern $\{1,1\}$ whose $2$-edge cut separates the two stretches has at least $32$ vertices. By (d), the least number of good cycles among the pairs of order $n$ with a cut separating the stretches is $\min\{\mathrm{hp}_{\min}(a)\cdot\mathrm{hp}_{\min}(b):a+b=n\}-1$, that is $3,5,7,7,7,7,7,11,11,11,11,11$ for $n=8,\dots,19$. For $n\le15$ this coincides with the exhaustive minimum over all pairs, and the jump from $7$ to $11$ at $n=15$ is the jump of $\mathrm{hp}_{\min}$ from $4$ to $6$ at $m=11$. For $n\le15$ all minimal pairs of the traversal have such a cut. Among the pairs whose union has no $2$-edge cut at all, the least number of good cycles is $7,7,11,15,15,15,19$ for $n=8,\dots,14$, and at $n=15$ the exhaustive run over all $3\,098\,734\,688$ pairs finds none without a $2$-edge cut having fewer than $24$ good cycles (the run was capped at $24$, so this is a lower bound for the minimum at $n=15$, not its exact value). It grows with $n$, but we have no proof that it must.
+the value $2$ at $m=4$ being attained only by the $K_4$ formed by the path $a\,(a+1)(a+2)(a+3)$, the chords $a(a+2)$, $a(a+3)$, $(a+1)(a+3)$ and the stretch $(a+1)(a+2)$. In particular there is no one-stretch plug with at most $15$ vertices, so if Sheehan's conjecture holds, a rigid pair with pattern $\{1,1\}$ whose $2$-edge cut separates the two stretches has at least $32$ vertices. By (d), the least number of good cycles among the pairs of order $n$ with a cut separating the stretches is $\min\{\mathrm{hp}_{\min}(a)\cdot\mathrm{hp}_{\min}(b):a+b=n\}-1$, that is $3,5,7,7,7,7,7,11,11,11,11,11$ for $n=8,\dots,19$. For $n\le15$ this coincides with the exhaustive minimum over all pairs, and the jump from $7$ to $11$ at $n=15$ is the jump of $\mathrm{hp}_{\min}$ from $4$ to $6$ at $m=11$. For $n\le15$ all minimal pairs of the traversal have such a cut. Among the pairs whose union has no $2$-edge cut at all, the least number of good cycles is $7,7,11,15,15,15,19$ for $n=8,\dots,14$, and at $n=15$ the exhaustive run over all $3\,098\,734\,688$ pairs finds none without a $2$-edge cut having fewer than $24$ good cycles (the run was capped at $24$, so this is a lower bound for the minimum at $n=15$, not its exact value). These values are explained exactly by a local operation.
+
+\begin{definition}[Diamond expansion]\label{def:diamond}
+Let $(F,H)$ be a pair with pattern $\{1,1\}$ and let $pq$ be one of its two stretches. The \emph{diamond expansion} of $(F,H)$ at $pq$ adds two new vertices $u,w$, replaces the edge $pq$ of $H$ by the path $p\,u\,w\,q$ and the edge $pq$ of $F$ by the path $p\,w\,u\,q$. The result is a pair with pattern $\{1,1\}$ on two more vertices, in which the stretch $pq$ has become $uw$ and the vertices $p,u,w,q$ induce $K_4$ minus the edge $pq$. The \emph{double expansion} expands both stretches.
+\end{definition}
+
+\begin{proposition}[Diamond expansion]\label{prop:diamond}
+Let $(F',H')$ be a pair on $m$ vertices with pattern $\{1,1\}$, let $\Gamma'=F'\cup H'$, and let $N_S(F',H')$ be the number of Hamilton cycles of $\Gamma'$ containing both stretches. Let $(F,H)$ be its double expansion, on $m+4$ vertices, and $\Gamma=F\cup H$. Then:
+\begin{enumerate}
+\item[(a)] every Hamilton cycle of $\Gamma$ contains both stretches;
+\item[(b)] $\Gamma$ has exactly $4\,N_S(F',H')$ Hamilton cycles, and all of them except $H$ are good; so $(F,H)$ has $4\,N_S(F',H')-1\ge3$ good cycles and is never rigid;
+\item[(c)] $\Gamma$ has a $2$-edge cut if and only if $\Gamma'$ has a $2$-edge cut containing neither stretch.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $p,u,w,q$ be the vertices of one diamond. The neighbours of $u$ in $\Gamma$ are $p,w,q$ and those of $w$ are $p,u,q$.
+
+(a) A Hamilton cycle avoiding $uw$ would contain the paths $p\,u\,q$ and $p\,w\,q$, which form a cycle of length $4<m+4$.
+
+(b) By (a) a Hamilton cycle $C$ of $\Gamma$ contains a path $x\,u\,w\,y$ with $x,y\in\{p,q\}$, and $x\ne y$ because $C$ is not a triangle. So $C$ traverses the diamond as $p\,u\,w\,q$ or as $p\,w\,u\,q$; replacing that path by the edge $pq$, at both diamonds, gives a Hamilton cycle of $\Gamma'$ through both stretches, and conversely each such cycle of $\Gamma'$ lifts in two ways at each diamond. This gives the count. Since every Hamilton cycle of $\Gamma$ contains $S=F\cap H$, one that contains every unshared edge of $H$ is $H$ itself, so all the others are good.
+
+(c) Among the partitions of $\{p,u,w,q\}$ into two non-empty parts, the only ones crossed by fewer than three edges of the diamond are those isolating $p$ or isolating $q$, crossed by two. So a $2$-edge cut of $\Gamma$ separating the vertices of a diamond would consist of $pu,pw$ or of $uq,wq$; but after deleting either pair, $p$ and $q$ are still joined by the path of $H$ avoiding $u$ and $w$, and $u,w$ are joined to one of them. Hence no $2$-edge cut separates a diamond, its two edges lie outside both diamonds, and it is a $2$-edge cut of $\Gamma'$ in which $p$ and $q$ lie on the same side, for each stretch $pq$; that is, one containing neither stretch. Conversely such a cut of $\Gamma'$ is a cut of $\Gamma$, with each diamond placed on the side of its $p$ and $q$.
+\end{proof}
+
+Let $\mu(m)$ be the least value of $N_S$ over all pairs on $m$ vertices with pattern $\{1,1\}$, and $\nu(m)$ the least value over those whose union has no $2$-edge cut avoiding both stretches. An exhaustive enumeration, over the same pairs as the traversal above, gives
+\[
+\begin{array}{r|cccccccccccc}
+m&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+\mu(m)&2&2&3&4&4&4&4&6&6&6&6&6\\
+\nu(m)&2&2&3&4&4&4&5&7&8&8&8&8
+\end{array}
+\]
+By Proposition~\ref{prop:diamond}, the least number of good cycles among the pairs of order $n$ whose union has no $2$-edge cut is at most $4\nu(n-4)-1$, that is $7,7,11,15,15,15,19,27,31,31,31,31$ for $n=8,\dots,19$. For $n=8,\dots,14$ this is the exact minimum found above, and for $n=9,12,13,14$ every minimal pair is a double expansion. At $n=15$ the bound $27$ is consistent with the lower bound $24$; we have not determined the minimum there. So the growth observed among the unions without a $2$-edge cut is the growth of $\nu$, and it stops, as far as the computation reaches: $\mu$ and $\nu$ are constant for $12\le m\le15$. We have no lower bound for $\mu$ or $\nu$ valid for all $m$. Note that a rigid pair has $N_S=1$ by Lemma~\ref{lem:oneone}, so $\mu(m)\ge2$ for $m\le15$ is one more verification, by a different count, that no rigid pair with pattern $\{1,1\}$ has at most $15$ vertices; and $\mu(m)\ge2$ for all $m$ would exclude them altogether.
 
 The hypothesis of a $2$-edge cut is not needed to reach one-stretch plugs.
 
@@ -931,7 +964,7 @@ We have searched for uniquely Hamiltonian unions with $s\le4$ by three methods, 
 \begin{center}
 \url{https://github.com/carlitosandresv1-ctrl/Hamiltonicity-overlap}
 \end{center}
-which contains the exhaustive generator of 2-factors with the test of Lemma~\ref{lem:assembly}; the dynamic-programming computation of the maximum overlap and the cross-validation of the two against each other; the window check of the pairs with $s\le4$; the generators of $\Gamma_n$ and $\Delta_n$ with the forcing propagation that verifies their unique Hamiltonicity; the classification of the extremal pairs under the dihedral group, in two independent implementations; the pattern-directed enumeration of Remark~\ref{rem:patron} and the annealing of Remark~\ref{rem:tight}; the verification of Proposition~\ref{prop:suppress}; the port-block search over \texttt{nauty}; the gadget search and the insertion and doubling tests of Section~\ref{sec:gadgets}, the traversal and the annealing of the pattern $\{1,1\}$, and the network search of Remark~\ref{rem:nogo}; and the \texttt{graph6} lists of \cite{hog} together with the script that recomputes the degree profiles of \S\ref{sec:uh}. The saved output of every run quoted in the text is included.
+which contains the exhaustive generator of 2-factors with the test of Lemma~\ref{lem:assembly}; the dynamic-programming computation of the maximum overlap and the cross-validation of the two against each other; the window check of the pairs with $s\le4$; the generators of $\Gamma_n$ and $\Delta_n$ with the forcing propagation that verifies their unique Hamiltonicity; the classification of the extremal pairs under the dihedral group, in two independent implementations; the pattern-directed enumeration of Remark~\ref{rem:patron} and the annealing of Remark~\ref{rem:tight}; the verification of Proposition~\ref{prop:suppress}; the port-block search over \texttt{nauty}; the gadget search and the insertion and doubling tests of Section~\ref{sec:gadgets}, the traversal and the annealing of the pattern $\{1,1\}$, the count of Hamilton cycles through both stretches and the test of the diamond expansion of Proposition~\ref{prop:diamond}, and the network search of Remark~\ref{rem:nogo}; and the \texttt{graph6} lists of \cite{hog} together with the script that recomputes the degree profiles of \S\ref{sec:uh}. The saved output of every run quoted in the text is included.
 
 \section*{Acknowledgements}
 First and above all, I thank Jesus Christ, the foundation of my life, who has changed my life and without whom none of this would have been possible.

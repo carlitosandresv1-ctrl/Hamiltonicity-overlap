@@ -1,6 +1,6 @@
 # Cambios de la versión 3 del artículo (sobre `paper/paper_en_v2.tex`)
 
-El PDF `paper/paper_en_v2.pdf` está recompilado con el texto actual (4 dic 2026). Último cambio: la Observación `rem:nogo` cubre ahora las redes de hasta 7 piezas (antes 6); ver `CORTES-11.md`.
+El PDF `paper/paper_en_v2.pdf` está recompilado con el texto actual (4 dic 2026). Últimos cambios: la Observación `rem:nogo` cubre ahora las redes de hasta 7 piezas (antes 6); y §8.3 incluye la Definición `def:diamond` y la Proposición `prop:diamond` (expansión en rombo), con la tabla de μ(m) y ν(m) para m = 4..15. Ver `CORTES-11.md`.
 
 ## Resultados nuevos
 

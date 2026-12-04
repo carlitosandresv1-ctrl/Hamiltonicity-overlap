@@ -55,7 +55,7 @@ nota: ver `git log`. Los commits no incluyen `graphify-out/`, que es derivado.
 
 ## 4. Cómo reproducir
 
-- Paper: `cd repo-v2/paper && tectonic paper_en_v2.tex` (PDF de 30 páginas).
+- Paper: `cd repo-v2/paper && tectonic paper_en_v2.tex` (PDF de 32 páginas).
 - Plugs con s_W = 0: `cc -O2 -o wcls src/c/v3/wcls.c && CAP=40 ./wcls 13`
   (m = 15 se reparte con `SPLIT=i/8`).
 - Estructura de extremales: `python3 src/python/v3/wcls_struct.py <salida.txt>`.

@@ -1,0 +1,262 @@
+# host2 n 4 (type A sites by host conditions)
+SITE n=6 x=0 y=2 y2=4 chords: 0-2 0-4  degs:423232
+SITE n=6 x=2 y=0 y2=4 chords: 0-2 2-4  degs:324232
+SITE n=6 x=4 y=0 y2=2 chords: 0-4 2-4  degs:323242
+SITE n=6 x=1 y=3 y2=5 chords: 1-3 1-5  degs:242323
+n=6 UH graphs (labelled, cycle fixed)=57 graphs with a site=6 sites=6
+SITE n=7 x=0 y=2 y2=4 chords: 0-2 0-4  degs:4232322
+SITE n=7 x=0 y=2 y2=5 chords: 0-2 0-5  degs:4232232
+SITE n=7 x=2 y=0 y2=4 chords: 0-2 2-4  degs:3242322
+SITE n=7 x=2 y=0 y2=5 chords: 0-2 2-5  degs:3242232
+n=7 UH graphs (labelled, cycle fixed)=302 graphs with a site=21 sites=21
+SITE n=8 x=0 y=2 y2=4 chords: 0-2 0-4  degs:42323222
+SITE n=8 x=0 y=2 y2=4 chords: 0-2 0-4 1-6  degs:43323232
+SITE n=8 x=0 y=2 y2=4 chords: 0-2 0-4 1-6 3-6  degs:43333242
+SITE n=8 x=0 y=2 y2=4 chords: 0-2 0-4 3-6  degs:42333232
+n=8 UH graphs (labelled, cycle fixed)=1921 graphs with a site=168 sites=168
+SITE n=9 x=1 y=5 y2=7 chords: 0-2 0-3 1-5 1-7  degs:443323232
+SITE n=9 x=4 y=6 y2=8 chords: 0-2 0-3 4-6 4-8  degs:423342323
+SITE n=9 x=6 y=4 y2=8 chords: 0-2 0-3 4-6 6-8  degs:423332423
+SITE n=9 x=8 y=4 y2=6 chords: 0-2 0-3 4-8 6-8  degs:423332324
+n=9 UH graphs (labelled, cycle fixed)=12958 graphs with a site=1053 sites=1080
+SITE n=10 x=1 y=5 y2=7 chords: 0-2 0-3 1-5 1-7  degs:4433232322
+SITE n=10 x=1 y=5 y2=7 chords: 0-2 0-3 1-5 1-7 3-9  degs:4434232323
+SITE n=10 x=1 y=5 y2=8 chords: 0-2 0-3 1-5 1-8  degs:4433232232
+SITE n=10 x=1 y=5 y2=8 chords: 0-2 0-3 1-5 1-8 3-7  degs:4434232332
+n=10 UH graphs (labelled, cycle fixed)=98390 graphs with a site=8990 sites=9470
+# host3 n 1 6 (universal piece K6), leftover weight by type
+n=8 UH=1921 tested=37624
+  leftover 0: type A 0  B 0  C 0
+  leftover 1: type A 0  B 0  C 0
+  leftover 2: type A 0  B 0  C 0
+  leftover 3: type A 0  B 0  C 0
+  leftover 4: type A 0  B 0  C 0
+  leftover 5: type A 0  B 0  C 0
+  leftover 6: type A 56  B 64  C 24
+n=9 UH=12958 tested=252351
+  leftover 0: type A 0  B 0  C 0
+  leftover 1: type A 0  B 0  C 0
+  leftover 2: type A 0  B 0  C 0
+  leftover 3: type A 0  B 0  C 0
+  leftover 4: type A 0  B 0  C 0
+  leftover 5: type A 0  B 0  C 0
+  leftover 6: type A 0  B 0  C 0
+n=10 UH=98390 tested=1764640
+  leftover 0: type A 0  B 0  C 0
+  leftover 1: type A 0  B 0  C 0
+  leftover 2: type A 0  B 0  C 0
+  leftover 3: type A 0  B 0  C 0
+  leftover 4: type A 0  B 0  C 0
+  leftover 5: type A 0  B 0  C 0
+  leftover 6: type A 290  B 460  C 210
+# host4 n 1 6 (profile-aware, pattern {1,1,1})
+GOOD L=6 type=A n=8 x=0 y=2 y2=4 orient=0 cycles=24 chords: 0-2 0-3 1-6 3-6  degs:43342242
+GOOD L=6 type=B n=8 x=0 y=2 y2=6 orient=0 cycles=24 chords: 0-2 1-4 4-7  degs:33324223
+GOOD L=6 type=C n=8 x=2 y=4 y2=6 orient=0 cycles=24 chords: 0-3 0-5  degs:42232322
+n=8 UH=1921 tested=75248
+  leftover 0: type A 0  B 0  C 0
+  leftover 1: type A 0  B 0  C 0
+  leftover 2: type A 0  B 0  C 0
+  leftover 3: type A 0  B 0  C 0
+  leftover 4: type A 0  B 0  C 0
+  leftover 5: type A 0  B 0  C 0
+  leftover 6: type A 112  B 128  C 48
+n=9 UH=12958 tested=504702
+  leftover 0: type A 0  B 0  C 0
+  leftover 1: type A 0  B 0  C 0
+  leftover 2: type A 0  B 0  C 0
+  leftover 3: type A 0  B 0  C 0
+  leftover 4: type A 0  B 0  C 0
+  leftover 5: type A 0  B 0  C 0
+  leftover 6: type A 0  B 0  C 0
+GOOD L=6 type=A n=10 x=0 y=2 y2=4 orient=0 cycles=24 chords: 0-2 0-3 1-6 1-8 3-6 5-8  degs:4434234242
+GOOD L=6 type=B n=10 x=0 y=2 y2=8 orient=0 cycles=24 chords: 0-2 1-4 1-6 3-6 4-9  degs:3433424223
+GOOD L=6 type=C n=10 x=2 y=4 y2=6 orient=0 cycles=24 chords: 0-3 0-5 1-8 3-8  degs:4324232242
+n=10 UH=98390 tested=3529280
+  leftover 0: type A 0  B 0  C 0
+  leftover 1: type A 0  B 0  C 0
+  leftover 2: type A 0  B 0  C 0
+  leftover 3: type A 0  B 0  C 0
+  leftover 4: type A 0  B 0  C 0
+  leftover 5: type A 0  B 0  C 0
+  leftover 6: type A 580  B 920  C 420
+# gsplice.py
+n10w8 tests so far 900 bad 0
+n10clean tests so far 1800 bad 0
+n12 tests so far 2700 bad 0
+
+# host6 n 3 4: several simultaneous splices (poles of a stretch on the same host vertex), leftover <= 4
+n=8 UH=1921 single tests=110864 joint candidates=2448 found(L<=4)=0
+n=9 UH=12958 single tests=945198 joint candidates=8604 found(L<=4)=0
+n=10 UH=98390 single tests=8740080 joint candidates=114520 found(L<=4)=0
+n=11 UH=793332 single tests=85583630 joint candidates=2215180 found(L<=4)=0
+# host7 n 0 L: general attachment of one piece (each pole on any host vertex)
+n=7 UH=302 sites tested=4616808 good(L<=8)=7812 using forced-empty states=0 mismatches=0
+n=8 UH=1921 sites tested=37697376 good(L<=6)=12480 using forced-empty states=0
+n=9 UH=12958 sites tested=320535684 good(L<=6)=15660 using forced-empty states=0
+n=10 UH=98390 sites tested=496282560 good(L<=4)=0 using forced-empty states=0
+# w6 n: degree patterns of the weight-6 graphs
+n=8 weight-6 UH graphs=196 by number of degree-2 vertices: 0:0 1:0 2:164 3:32 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=9 weight-6 UH graphs=513 by number of degree-2 vertices: 0:0 1:0 2:423 3:90 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=10 weight-6 UH graphs=1600 by number of degree-2 vertices: 0:0 1:0 2:1310 3:290 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=11 weight-6 UH graphs=3960 by number of degree-2 vertices: 0:0 1:0 2:3267 3:693 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=12 weight-6 UH graphs=11608 by number of degree-2 vertices: 0:0 1:0 2:9588 3:2020 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+
+# w6 13
+n=13 weight-6 UH graphs=28028 by number of degree-2 vertices: 0:0 1:0 2:23140 3:4888 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+# host8 (STRONG=1: piece G*+v~{a,b}+v'~{c,d} with ab, cd off the unique s-t path), leftover <= 8
+mode=weak; good families by (#deg2,#deg3) of the leftover: (2,2):288 (3,2):2256; shape S1=0
+n=8 UH=1921 single tests=110864 joint candidates=4992 found(L<=8)=2544
+mode=strong; good families by (#deg2,#deg3) of the leftover: (2,2):288 (3,2):2768; shape S1=0
+n=8 UH=1921 single tests=110864 joint candidates=5888 found(L<=8)=3056
+mode=weak; good families by (#deg2,#deg3) of the leftover: (3,2):10728; shape S1=0
+n=9 UH=12958 single tests=945198 joint candidates=49716 found(L<=8)=10728
+mode=strong; good families by (#deg2,#deg3) of the leftover: (3,2):13248; shape S1=0
+n=9 UH=12958 single tests=945198 joint candidates=66924 found(L<=8)=13248
+mode=weak; good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):12580 (3,0):240 (3,2):43380 (4,0):34040; shape S1=0
+n=10 UH=98390 single tests=8740080 joint candidates=682920 found(L<=8)=91920
+mode=strong; good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):14300 (3,0):560 (3,2):62100 (4,0):97400; shape S1=0
+n=10 UH=98390 single tests=8740080 joint candidates=961400 found(L<=8)=176040
+# STRONG=1 host8 11 3 4
+n=11 UH=793332 single tests=85583630 joint candidates=3902008 found(L<=4)=0
+# pm2.py: all single generalised splices in P^- + z with 0,1,2 subdivision vertices
+subdivisions=0 weak: sites tested 24, good 0, by leftover weight {}
+subdivisions=0 strong: sites tested 24, good 0, by leftover weight {}
+subdivisions=1 weak: sites tested 1248, good 0, by leftover weight {}
+subdivisions=1 strong: sites tested 1248, good 0, by leftover weight {}
+subdivisions=2 weak: sites tested 22576, good 148, by leftover weight {14: 148}
+subdivisions=2 strong: sites tested 22576, good 192, by leftover weight {14: 192}
+# pm4.py: five sites sharing a chain of degree-2 vertices (pruned search)
+weak hosts 510 good partial families by number of sites: {1: 1922, 2: 1904, 3: 0}
+strong hosts 510 good partial families by number of sites: {1: 2754, 2: 4856, 3: 0}
+families tested 176336 hits 0
+n=12 UH=6939118 single tests=892354800 joint candidates=15902040 found(L<=4)=0   # host6 12 5 4
+
+# ===== Added 2026-12-07 (consistency pass; every line below is the output of the command given, compiled with cc -O2) =====
+# host3 n 1 6 and host4 n 1 6 for n=6,7 (lines 'leftover 0..5' are all zero and omitted)
+n=6 UH=57 tested=966
+  leftover 6: type A 18  B 18  C 6
+n=6 UH=57 tested=1932
+  leftover 6: type A 36  B 36  C 12
+n=7 UH=302 tested=5775
+  leftover 6: type A 0  B 0  C 0
+n=7 UH=302 tested=11550
+  leftover 6: type A 0  B 0  C 0
+# host7 n 0 4 (general attachment of one piece, leftover <= 4), n=5..9
+n=5 UH=11 sites tested=36300 good(L<=4)=0 using forced-empty states=0
+n=6 UH=57 sites tested=297648 good(L<=4)=0 using forced-empty states=0
+n=7 UH=302 sites tested=1927128 good(L<=4)=0 using forced-empty states=0
+n=8 UH=1921 sites tested=12852960 good(L<=4)=0 using forced-empty states=0
+n=9 UH=12958 sites tested=78366636 good(L<=4)=0 using forced-empty states=0
+# host7 re-runs: CHECK=1 host7 7 0 8 ; host7 8 0 6 ; host7 9 0 6 (same as above)
+n=7 UH=302 sites tested=4616808 good(L<=8)=7812 using forced-empty states=0 mismatches=0
+n=8 UH=1921 sites tested=37697376 good(L<=6)=12480 using forced-empty states=0
+n=9 UH=12958 sites tested=320535684 good(L<=6)=15660 using forced-empty states=0
+# host6 n 0 4, n=5..10 (n=8..10 re-run, same as above)
+n=5 UH=11 single tests=290 joint candidates=0 found(L<=4)=0
+n=6 UH=57 single tests=1932 joint candidates=12 found(L<=4)=0
+n=7 UH=302 single tests=13860 joint candidates=112 found(L<=4)=0
+n=8 UH=1921 single tests=110864 joint candidates=2448 found(L<=4)=0
+n=9 UH=12958 single tests=945198 joint candidates=8604 found(L<=4)=0
+n=10 UH=98390 single tests=8740080 joint candidates=114520 found(L<=4)=0
+# host6 n 0 6, n=6..9: families with leftover <= 6 (n=8: the 288 sites of host4)
+n=6 UH=57 single tests=1932 joint candidates=96 found(L<=6)=84
+n=7 UH=302 single tests=13860 joint candidates=112 found(L<=6)=0
+n=8 UH=1921 single tests=110864 joint candidates=2736 found(L<=6)=288
+n=9 UH=12958 single tests=945198 joint candidates=38988 found(L<=6)=0
+# host8 n 0 6 and STRONG=1 host8 n 0 6, n=10: families with leftover exactly 6 (weak 1920, strong 2240)
+mode=weak; good families by (#deg2,#deg3) of the leftover: (2,2):1680 (3,0):240; shape S1=0
+n=10 UH=98390 single tests=8740080 joint candidates=272560 found(L<=6)=1920
+mode=strong; good families by (#deg2,#deg3) of the leftover: (2,2):1680 (3,0):560; shape S1=0
+n=10 UH=98390 single tests=8740080 joint candidates=400480 found(L<=6)=2240
+# host8 n 0 8 and STRONG=1 host8 n 0 8, n=5..7
+mode=weak; good families by (#deg2,#deg3) of the leftover:; shape S1=0
+n=5 UH=11 single tests=290 joint candidates=0 found(L<=8)=0
+mode=strong; good families by (#deg2,#deg3) of the leftover:; shape S1=0
+n=5 UH=11 single tests=290 joint candidates=0 found(L<=8)=0
+mode=weak; good families by (#deg2,#deg3) of the leftover: (3,0):84; shape S1=0
+n=6 UH=57 single tests=1932 joint candidates=96 found(L<=8)=84
+mode=strong; good families by (#deg2,#deg3) of the leftover: (3,0):84; shape S1=0
+n=6 UH=57 single tests=1932 joint candidates=96 found(L<=8)=84
+mode=weak; good families by (#deg2,#deg3) of the leftover: (4,0):462; shape S1=0
+n=7 UH=302 single tests=13860 joint candidates=574 found(L<=8)=462
+mode=strong; good families by (#deg2,#deg3) of the leftover: (4,0):462; shape S1=0
+n=7 UH=302 single tests=13860 joint candidates=574 found(L<=8)=462
+# NOPRE=1 host8 n 0 8 and NOPRE=1 STRONG=1 host8 n 0 8 (no single-site prefilter), n=8,9,10
+mode=weak (no single-site prefilter); good families by (#deg2,#deg3) of the leftover: (2,2):288 (3,2):2256; shape S1=0
+n=8 UH=1921 single tests=110864 joint candidates=411536 found(L<=8)=2544
+mode=strong (no single-site prefilter); good families by (#deg2,#deg3) of the leftover: (2,2):288 (3,2):2768; shape S1=0
+n=8 UH=1921 single tests=110864 joint candidates=411536 found(L<=8)=3056
+mode=weak (no single-site prefilter); good families by (#deg2,#deg3) of the leftover: (3,2):10728; shape S1=0
+n=9 UH=12958 single tests=945198 joint candidates=5549094 found(L<=8)=10728
+mode=strong (no single-site prefilter); good families by (#deg2,#deg3) of the leftover: (3,2):13248; shape S1=0
+n=9 UH=12958 single tests=945198 joint candidates=5549094 found(L<=8)=13248
+mode=weak (no single-site prefilter); good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):12580 (3,0):240 (3,2):43380 (4,0):111880; shape S1=0
+n=10 UH=98390 single tests=8740080 joint candidates=84279160 found(L<=8)=169760
+mode=strong (no single-site prefilter); good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):14300 (3,0):560 (3,2):62100 (4,0):206000; shape S1=0
+n=10 UH=98390 single tests=8740080 joint candidates=84279160 found(L<=8)=284640
+# EXH=1 host8 n 0 8 and EXH=1 STRONG=1 host8 n 0 8 (no prefilter, no single-site/prefix degree pruning), n=5..9
+mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover:; shape S1=0
+n=5 UH=11 single tests=660 joint candidates=290 found(L<=8)=0
+mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover:; shape S1=0
+n=5 UH=11 single tests=660 joint candidates=290 found(L<=8)=0
+mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (3,0):84; shape S1=0
+n=6 UH=57 single tests=6840 joint candidates=4308 found(L<=8)=84
+mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (3,0):84; shape S1=0
+n=6 UH=57 single tests=6840 joint candidates=4308 found(L<=8)=84
+mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (4,0):462; shape S1=0
+n=7 UH=302 single tests=63420 joint candidates=74340 found(L<=8)=462
+mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (4,0):462; shape S1=0
+n=7 UH=302 single tests=63420 joint candidates=74340 found(L<=8)=462
+mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (2,2):288 (3,2):2256; shape S1=0
+n=8 UH=1921 single tests=645456 joint candidates=994160 found(L<=8)=2544
+mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (2,2):288 (3,2):2768; shape S1=0
+n=8 UH=1921 single tests=645456 joint candidates=994160 found(L<=8)=3056
+mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (3,2):10728; shape S1=0
+n=9 UH=12958 single tests=6530832 joint candidates=23788638 found(L<=8)=10728
+mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (3,2):13248; shape S1=0
+n=9 UH=12958 single tests=6530832 joint candidates=23788638 found(L<=8)=13248
+# w6 n, n=5..10 (second line: all UH graphs by weight; minimum weight 6)
+n=5 weight-6 UH graphs=5 by number of degree-2 vertices: 0:0 1:0 2:5 3:0 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=5 UH graphs (labelled, cycle fixed)=11 by weight: 6:5 8:5 10:1
+n=6 weight-6 UH graphs=20 by number of degree-2 vertices: 0:0 1:0 2:18 3:2 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=6 UH graphs (labelled, cycle fixed)=57 by weight: 6:20 8:27 10:9 12:1
+n=7 weight-6 UH graphs=56 by number of degree-2 vertices: 0:0 1:0 2:49 3:7 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=7 UH graphs (labelled, cycle fixed)=302 by weight: 6:56 8:154 10:77 12:14 14:1
+n=8 weight-6 UH graphs=196 by number of degree-2 vertices: 0:0 1:0 2:164 3:32 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=8 UH graphs (labelled, cycle fixed)=1921 by weight: 6:196 8:878 10:656 12:170 14:20 16:1
+n=9 weight-6 UH graphs=513 by number of degree-2 vertices: 0:0 1:0 2:423 3:90 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=9 UH graphs (labelled, cycle fixed)=12958 by weight: 6:513 8:4707 10:5409 12:1977 14:324 16:27 18:1
+n=10 weight-6 UH graphs=1600 by number of degree-2 vertices: 0:0 1:0 2:1310 3:290 ; pattern (2 with nbrs of degree 4, 3,3,3,3)=0
+n=10 UH graphs (labelled, cycle fixed)=98390 by weight: 6:1600 8:25625 10:43569 12:22125 14:4875 16:560 18:35 20:1
+# n=13 by weight: line copied from an earlier working run (program host2w, not kept in the repository; not re-run on 2026-12-07)
+# UH graphs by weight: 6:28028 8:3163901 10:18896982 12:25526293 14:12937041 16:3173963 18:439543 20:37466 22:2015 24:65 26:1
+# pm1.py (first line: Hamilton cycles of P^- + z, counted in both directions, i.e. one cycle)
+host cycles: ['good 2']
+# pm2.py re-run: same six lines as above
+# pm3.py (last two lines): shape of the good single sites with 2 subdivision vertices
+pm3 shape weak good sites 148 with a degree-2 attachment having a degree-2 neighbour: in the host 136 ; after deleting x 148
+pm3 shape strong good sites 192 with a degree-2 attachment having a degree-2 neighbour: in the host 180 ; after deleting x 192
+# pm5.py p 6 (p=0..5): every family of 5 sites, strong piece, no pruning: 510 hosts, 62668800 families tested, hits 0
+#   CAVEAT (2026-12-07): run with the old gs.c; 46064640 of these families have two adjacent deleted vertices and were mis-evaluated (now 'invalid'). Only 16604160 families are well defined; 0 hits among them.
+# pm4.py re-run with the gs that answers 'invalid' when a pole would sit on a deleted vertex: same three lines as above
+weak hosts 510 good partial families by number of sites: {1: 1922, 2: 1904, 3: 0}
+strong hosts 510 good partial families by number of sites: {1: 2754, 2: 4856, 3: 0}
+families tested 176336 hits 0
+# pm5 families: python count (coord scratch adjcount.py, logic = pm5.py enumeration + adjacency test of deleted vertices)
+# hosts 510; families 62668800; without two deleted vertices adjacent on the cycle 16604160; x-choices (of 32) that are well defined, by host: 6:286 10:100 12:100 16:12 18:12
+# EXH=1 host8 10 0 8 and EXH=1 STRONG=1 host8 10 0 8 (finished 2026-12-07 12:49)
+mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):12580 (3,0):240 (3,2):43380 (4,0):260180; shape S1=0
+n=10 UH=98390 single tests=70840800 joint candidates=652288960 found(L<=8)=318060
+mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):14300 (3,0):560 (3,2):62100 (4,0):570060; shape S1=0
+n=10 UH=98390 single tests=70840800 joint candidates=652288960 found(L<=8)=648700
+# pm5true.py (src/audit111, tester gs2.c with pole-to-pole joins): the 46064640 families with adjacent deleted vertices, strong piece
+part 0 host 508 (14, 15, 15, 15, 15) adjacent-x families tested 11589120 strong-good hits 0 elapsed 8843s
+part 1 host 509 (15, 15, 15, 15, 15) adjacent-x families tested 11543040 strong-good hits 0 elapsed 8562s
+part 2 host 506 (14, 14, 14, 15, 15) adjacent-x families tested 11550720 strong-good hits 0 elapsed 8433s
+part 3 host 507 (14, 14, 15, 15, 15) adjacent-x families tested 11381760 strong-good hits 0 elapsed 8705s
+# EXH=1 host8 10 0 8 and EXH=1 STRONG=1 host8 10 0 8
+mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):12580 (3,0):240 (3,2):43380 (4,0):260180; shape S1=0
+n=10 UH=98390 single tests=70840800 joint candidates=652288960 found(L<=8)=318060
+mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):14300 (3,0):560 (3,2):62100 (4,0):570060; shape S1=0
+n=10 UH=98390 single tests=70840800 joint candidates=652288960 found(L<=8)=648700

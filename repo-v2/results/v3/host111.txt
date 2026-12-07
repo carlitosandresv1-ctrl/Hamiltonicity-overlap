@@ -260,3 +260,6 @@ mode=weak (exhaustive: no prefilter, no prefix degree pruning); good families by
 n=10 UH=98390 single tests=70840800 joint candidates=652288960 found(L<=8)=318060
 mode=strong (exhaustive: no prefilter, no prefix degree pruning); good families by (#deg2,#deg3) of the leftover: (2,2):1680 (2,4):14300 (3,0):560 (3,2):62100 (4,0):570060; shape S1=0
 n=10 UH=98390 single tests=70840800 joint candidates=652288960 found(L<=8)=648700
+
+# 2026-12-07  src/audit111/host8x.c, STRONG=1, n=11, LMAX=4 (all jointly degree-valid families, no prefilter)
+JOINT mode=strong n=11 UH=793332 families tested=12365313840 good(L<=4)=0 ; shapes: ; good by (member-invalid-alone,k,L):

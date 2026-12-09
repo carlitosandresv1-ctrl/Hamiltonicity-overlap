@@ -1,0 +1,30 @@
+# One-stretch sides, m = 15: CAP=8 plug1 15 j  (src/c/v3/plug1.c), one run per stretch position j = 0..6 (j and 13-j are exchanged by reflection).
+# Result: no PLUG1 line, i.e. no one-stretch plug (hp = 1) with m = 15. Minimum hp = 6 (26 sides with j <= 6). Sides in total (j <= 6): 11 599 922 665.
+## m=15 j=0
+MINHP m=15 hp=8 j=0 F= 0-1 0-2 1-3 2-4 3-5 4-6 5-7 6-8 7-9 8-10 9-12 10-13 11-13 11-14 12-14
+SUMMARY m=15 sides=1528059495 hp>=8:1528059495
+TIME 3919
+## m=15 j=1
+MINHP m=15 hp=6 j=1 F= 0-4 0-6 1-2 1-14 2-8 3-5 3-8 4-7 5-7 6-14 9-11 9-12 10-12 10-13 11-13
+SUMMARY m=15 sides=1666262744 hp=6:8 hp>=8:1666262736
+TIME 4146
+## m=15 j=2
+MINHP m=15 hp=6 j=2 F= 0-5 0-7 1-3 1-4 2-3 2-14 4-6 5-8 6-8 7-14 9-11 9-12 10-12 10-13 11-13
+SUMMARY m=15 sides=1679808336 hp=6:3 hp>=8:1679808333
+TIME 4303
+## m=15 j=3
+MINHP m=15 hp=6 j=3 F= 0-7 0-8 1-5 1-6 2-4 2-5 3-4 3-14 6-8 7-14 9-11 9-12 10-12 10-13 11-13
+SUMMARY m=15 sides=1681294780 hp=6:2 hp>=8:1681294778
+TIME 5177
+## m=15 j=4
+MINHP m=15 hp=6 j=4 F= 0-2 0-8 1-8 1-14 2-7 3-6 3-7 4-5 4-6 5-14 9-11 9-12 10-12 10-13 11-13
+SUMMARY m=15 sides=1681480793 hp=6:2 hp>=8:1681480791
+TIME 5630
+## m=15 j=5
+MINHP m=15 hp=6 j=5 F= 0-2 0-3 1-8 1-14 2-4 3-8 4-7 5-6 5-7 6-14 9-11 9-12 10-12 10-13 11-13
+SUMMARY m=15 sides=1681506637 hp=6:3 hp>=8:1681506634
+TIME 5768
+## m=15 j=6
+MINHP m=15 hp=6 j=6 F= 0-2 0-5 1-4 1-8 2-4 3-8 3-14 5-7 6-7 6-14 9-11 9-12 10-12 10-13 11-13
+SUMMARY m=15 sides=1681509880 hp=6:8 hp>=8:1681509872
+TIME 5829

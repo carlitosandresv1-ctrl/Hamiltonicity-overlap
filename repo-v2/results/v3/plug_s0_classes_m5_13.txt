@@ -1,0 +1,340 @@
+# Plugs with s_W = 0: Q = P u F, P = 0-...-(m-1), F a 2-factor with F n P empty (src/c/v3/wcls.c, CAP=60).
+# Class Z: edge 0-(m-1) not in F. Class B: edge 0-(m-1) in F.
+CLASS Z m=5 F=1 minhp=6
+  HIST Z hp=6 1
+  EXT Z hp=6 F= 0-2 0-3 1-3 1-4 2-4
+CLASS B m=5 F=0 minhp=1073741824+
+CLASS Z m=6 F=4 minhp=8
+  HIST Z hp=8 4
+  EXT Z hp=8 F= 0-2 0-3 1-4 1-5 2-4 3-5
+  EXT Z hp=8 F= 0-2 0-4 1-3 1-4 2-5 3-5
+  EXT Z hp=8 F= 0-2 0-4 1-3 1-5 2-4 3-5
+  EXT Z hp=8 F= 0-3 0-4 1-3 1-5 2-4 2-5
+CLASS B m=6 F=2 minhp=8
+  HIST B hp=8 2
+  EXT B hp=8 F= 0-2 0-5 1-3 1-4 2-4 3-5
+  EXT B hp=8 F= 0-3 0-5 1-3 1-4 2-4 2-5
+CLASS Z m=7 F=30 minhp=11
+  HIST Z hp=11 11
+  HIST Z hp=12 19
+  EXT Z hp=11 F= 0-2 0-4 1-3 1-5 2-6 3-5 4-6
+  EXT Z hp=11 F= 0-2 0-4 1-3 1-6 2-5 3-5 4-6
+  EXT Z hp=11 F= 0-2 0-5 1-3 1-4 2-6 3-5 4-6
+  EXT Z hp=11 F= 0-2 0-5 1-3 1-6 2-4 3-5 4-6
+CLASS B m=7 F=13 minhp=10
+  HIST B hp=10 10
+  HIST B hp=12 3
+  EXT B hp=10 F= 0-2 0-6 1-3 1-4 2-5 3-5 4-6
+  EXT B hp=10 F= 0-2 0-6 1-3 1-5 2-4 3-5 4-6
+  EXT B hp=10 F= 0-2 0-6 1-4 1-5 2-4 3-5 3-6
+  EXT B hp=10 F= 0-3 0-6 1-3 1-5 2-4 2-5 4-6
+CLASS Z m=8 F=248 minhp=12
+  HIST Z hp=12 2
+  HIST Z hp=14 35
+  HIST Z hp=15 15
+  HIST Z hp=16 108
+  HIST Z hp=17 34
+  HIST Z hp=18 48
+  HIST Z hp=20 5
+  HIST Z hp=36 1
+  EXT Z hp=12 F= 0-3 0-6 1-5 1-7 2-4 2-5 3-7 4-6
+  EXT Z hp=12 F= 0-4 0-6 1-3 1-7 2-5 2-6 3-5 4-7
+CLASS B m=8 F=94 minhp=12
+  HIST B hp=12 24
+  HIST B hp=14 14
+  HIST B hp=15 15
+  HIST B hp=16 24
+  HIST B hp=17 17
+  EXT B hp=12 F= 0-2 0-7 1-4 1-5 2-7 3-5 3-6 4-6
+  EXT B hp=12 F= 0-2 0-7 1-4 1-7 2-5 3-5 3-6 4-6
+  EXT B hp=12 F= 0-2 0-7 1-5 1-7 2-4 3-5 3-6 4-6
+  EXT B hp=12 F= 0-3 0-7 1-5 1-6 2-4 2-5 3-7 4-6
+CLASS Z m=9 F=2316 minhp=16
+  HIST Z hp=16 4
+  HIST Z hp=18 99
+  HIST Z hp=19 38
+  HIST Z hp=20 165
+  HIST Z hp=21 231
+  HIST Z hp=22 473
+  HIST Z hp=23 368
+  HIST Z hp=24 477
+  HIST Z hp=25 175
+  HIST Z hp=26 156
+  HIST Z hp=28 35
+  HIST Z hp=30 45
+  HIST Z hp=32 16
+  HIST Z hp=34 34
+  EXT Z hp=16 F= 0-2 0-5 1-3 1-8 2-8 3-6 4-6 4-7 5-7
+  EXT Z hp=16 F= 0-2 0-6 1-3 1-8 2-8 3-5 4-6 4-7 5-7
+  EXT Z hp=16 F= 0-6 0-7 1-3 1-4 2-4 2-5 3-8 5-7 6-8
+  EXT Z hp=16 F= 0-6 0-7 1-3 1-4 2-4 2-8 3-5 5-7 6-8
+CLASS B m=9 F=745 minhp=12
+  HIST B hp=12 1
+  HIST B hp=15 30
+  HIST B hp=16 36
+  HIST B hp=18 117
+  HIST B hp=19 38
+  HIST B hp=20 145
+  HIST B hp=21 42
+  HIST B hp=22 231
+  HIST B hp=23 23
+  HIST B hp=24 39
+  HIST B hp=27 27
+  HIST B hp=28 14
+  HIST B hp=48 2
+  EXT B hp=12 F= 0-7 0-8 1-7 1-8 2-4 2-5 3-5 3-6 4-6
+CLASS Z m=10 F=23687 minhp=12
+  HIST Z hp=12 2
+  HIST Z hp=20 25
+  HIST Z hp=22 44
+  HIST Z hp=24 268
+  HIST Z hp=25 250
+  HIST Z hp=26 650
+  HIST Z hp=27 324
+  HIST Z hp=28 1470
+  HIST Z hp=29 928
+  HIST Z hp=30 2490
+  HIST Z hp=31 2108
+  HIST Z hp=32 4128
+  HIST Z hp=33 2013
+  HIST Z hp=34 2363
+  HIST Z hp=35 1400
+  HIST Z hp=36 1768
+  HIST Z hp=37 925
+  HIST Z hp=38 570
+  HIST Z hp=39 507
+  HIST Z hp=40 220
+  HIST Z hp=41 246
+  HIST Z hp=42 525
+  HIST Z hp=43 86
+  HIST Z hp=44 110
+  HIST Z hp=47 47
+  HIST Z hp=48 144
+  HIST Z hp=50 50
+  HIST Z hp=52 13
+  HIST Z hp>=60 13
+  EXT Z hp=12 F= 0-2 0-3 1-3 1-9 2-9 4-6 4-7 5-7 5-8 6-8
+  EXT Z hp=12 F= 0-7 0-8 1-3 1-4 2-4 2-5 3-5 6-8 6-9 7-9
+CLASS B m=10 F=6598 minhp=12
+  HIST B hp=12 2
+  HIST B hp=16 6
+  HIST B hp=20 140
+  HIST B hp=22 264
+  HIST B hp=23 92
+  HIST B hp=24 396
+  HIST B hp=25 150
+  HIST B hp=26 442
+  HIST B hp=27 540
+  HIST B hp=28 882
+  HIST B hp=29 580
+  HIST B hp=30 945
+  HIST B hp=31 310
+  HIST B hp=32 378
+  HIST B hp=33 495
+  HIST B hp=34 289
+  HIST B hp=35 175
+  HIST B hp=36 144
+  HIST B hp=37 37
+  HIST B hp=38 152
+  HIST B hp=39 39
+  HIST B hp=42 84
+  HIST B hp=44 44
+  HIST B hp=48 4
+  HIST B hp>=60 8
+  EXT B hp=12 F= 0-2 0-9 1-8 1-9 2-8 3-5 3-6 4-6 4-7 5-7
+  EXT B hp=12 F= 0-8 0-9 1-7 1-8 2-4 2-5 3-5 3-6 4-6 7-9
+CLASS Z m=11 F=263652 minhp=12
+  HIST Z hp=12 2
+  HIST Z hp=16 12
+  HIST Z hp=18 6
+  HIST Z hp=24 72
+  HIST Z hp=26 65
+  HIST Z hp=27 54
+  HIST Z hp=28 84
+  HIST Z hp=30 400
+  HIST Z hp=31 62
+  HIST Z hp=32 1068
+  HIST Z hp=33 264
+  HIST Z hp=34 2397
+  HIST Z hp=35 1260
+  HIST Z hp=36 3249
+  HIST Z hp=37 2590
+  HIST Z hp=38 5035
+  HIST Z hp=39 6045
+  HIST Z hp=40 10690
+  HIST Z hp=41 8487
+  HIST Z hp=42 18634
+  HIST Z hp=43 15007
+  HIST Z hp=44 21263
+  HIST Z hp=45 19125
+  HIST Z hp=46 21712
+  HIST Z hp=47 16826
+  HIST Z hp=48 18641
+  HIST Z hp=49 12446
+  HIST Z hp=50 14225
+  HIST Z hp=51 9554
+  HIST Z hp=52 11596
+  HIST Z hp=53 9487
+  HIST Z hp=54 6876
+  HIST Z hp=55 4785
+  HIST Z hp=56 5516
+  HIST Z hp=57 2223
+  HIST Z hp=58 3277
+  HIST Z hp=59 2006
+  HIST Z hp>=60 8611
+  EXT Z hp=12 F= 0-2 0-3 1-4 1-10 2-4 3-10 5-7 5-8 6-8 6-9 7-9
+  EXT Z hp=12 F= 0-7 0-9 1-3 1-4 2-4 2-5 3-5 6-8 6-9 7-10 8-10
+CLASS B m=11 F=64670 minhp=16
+  HIST B hp=16 12
+  HIST B hp=18 6
+  HIST B hp=20 10
+  HIST B hp=22 11
+  HIST B hp=24 81
+  HIST B hp=25 100
+  HIST B hp=26 156
+  HIST B hp=27 216
+  HIST B hp=28 364
+  HIST B hp=29 232
+  HIST B hp=30 960
+  HIST B hp=31 124
+  HIST B hp=32 1764
+  HIST B hp=33 1518
+  HIST B hp=34 2414
+  HIST B hp=35 875
+  HIST B hp=36 3420
+  HIST B hp=37 2442
+  HIST B hp=38 3705
+  HIST B hp=39 3042
+  HIST B hp=40 5875
+  HIST B hp=41 3485
+  HIST B hp=42 5838
+  HIST B hp=43 3440
+  HIST B hp=44 4774
+  HIST B hp=45 2700
+  HIST B hp=46 4163
+  HIST B hp=47 2068
+  HIST B hp=48 2547
+  HIST B hp=49 2254
+  HIST B hp=50 1150
+  HIST B hp=51 867
+  HIST B hp=52 962
+  HIST B hp=53 159
+  HIST B hp=54 675
+  HIST B hp=55 110
+  HIST B hp=56 364
+  HIST B hp=57 228
+  HIST B hp=58 232
+  HIST B hp>=60 1327
+  EXT B hp=16 F= 0-2 0-10 1-9 1-10 2-9 3-5 3-6 4-7 4-8 5-7 6-8
+  EXT B hp=16 F= 0-2 0-10 1-9 1-10 2-9 3-5 3-7 4-6 4-7 5-8 6-8
+  EXT B hp=16 F= 0-2 0-10 1-9 1-10 2-9 3-5 3-7 4-6 4-8 5-7 6-8
+  EXT B hp=16 F= 0-2 0-10 1-9 1-10 2-9 3-5 3-8 4-6 4-7 5-7 6-8
+CLASS Z m=12 F=3178529 minhp=16
+  HIST Z hp=16 12
+  HIST Z hp=18 12
+  HIST Z hp=20 20
+  HIST Z hp=22 22
+  HIST Z hp=24 130
+  HIST Z hp=28 14
+  HIST Z hp=30 140
+  HIST Z hp=32 264
+  HIST Z hp=33 66
+  HIST Z hp=34 136
+  HIST Z hp=35 70
+  HIST Z hp=36 750
+  HIST Z hp=37 222
+  HIST Z hp=38 646
+  HIST Z hp=39 312
+  HIST Z hp>=40 3175713
+  EXT Z hp=16 F= 0-2 0-3 1-4 1-11 2-4 3-11 5-7 5-8 6-9 6-10 7-9 8-10
+  EXT Z hp=16 F= 0-2 0-3 1-4 1-11 2-4 3-11 5-7 5-9 6-8 6-9 7-10 8-10
+  EXT Z hp=16 F= 0-2 0-3 1-4 1-11 2-4 3-11 5-7 5-9 6-8 6-10 7-9 8-10
+  EXT Z hp=16 F= 0-2 0-3 1-4 1-11 2-4 3-11 5-7 5-10 6-8 6-9 7-9 8-10
+  EXT Z hp=16 F= 0-2 0-3 1-4 1-11 2-4 3-11 5-8 5-9 6-8 6-10 7-9 7-10
+  EXT Z hp=16 F= 0-2 0-3 1-4 1-11 2-4 3-11 5-8 5-10 6-8 6-9 7-9 7-10
+CLASS B m=12 F=696010 minhp=20
+  HIST B hp=20 20
+  HIST B hp=22 22
+  HIST B hp=24 142
+  HIST B hp=28 49
+  HIST B hp=30 120
+  HIST B hp=32 670
+  HIST B hp=33 132
+  HIST B hp=34 459
+  HIST B hp=35 70
+  HIST B hp=36 1284
+  HIST B hp=37 962
+  HIST B hp=38 1235
+  HIST B hp=39 390
+  HIST B hp>=40 690455
+  EXT B hp=20 F= 0-2 0-11 1-10 1-11 2-10 3-5 3-9 4-6 4-7 5-8 6-8 7-9
+  EXT B hp=20 F= 0-2 0-11 1-10 1-11 2-10 3-5 3-9 4-6 4-8 5-7 6-8 7-9
+  EXT B hp=20 F= 0-2 0-11 1-10 1-11 2-10 3-5 3-9 4-7 4-8 5-7 6-8 6-9
+  EXT B hp=20 F= 0-2 0-11 1-10 1-11 2-10 3-6 3-9 4-6 4-8 5-7 5-8 7-9
+  EXT B hp=20 F= 0-2 0-11 1-10 1-11 2-10 3-6 3-9 4-7 4-8 5-7 5-8 6-9
+  EXT B hp=20 F= 0-2 0-11 1-10 1-11 2-10 3-6 3-9 4-7 4-9 5-7 5-8 6-8
+CLASS Z m=13 F=41309910 minhp=18
+  HIST Z hp=18 12
+  HIST Z hp=20 20
+  HIST Z hp=22 22
+  HIST Z hp=24 238
+  HIST Z hp=28 98
+  HIST Z hp=30 290
+  HIST Z hp=32 592
+  HIST Z hp=33 66
+  HIST Z hp=34 136
+  HIST Z hp=36 666
+  HIST Z hp=38 76
+  HIST Z hp>=40 41307694
+  EXT Z hp=18 F= 0-2 0-5 1-4 1-6 2-4 3-6 3-12 5-12 7-9 7-10 8-10 8-11 9-11
+  EXT Z hp=18 F= 0-3 0-4 1-6 1-12 2-4 2-5 3-6 5-12 7-9 7-10 8-10 8-11 9-11
+  EXT Z hp=18 F= 0-3 0-5 1-4 1-6 2-4 2-6 3-12 5-12 7-9 7-10 8-10 8-11 9-11
+  EXT Z hp=18 F= 0-3 0-5 1-4 1-12 2-4 2-6 3-6 5-12 7-9 7-10 8-10 8-11 9-11
+  EXT Z hp=18 F= 0-3 0-5 1-6 1-12 2-4 2-5 3-12 4-6 7-9 7-10 8-10 8-11 9-11
+  EXT Z hp=18 F= 0-4 0-5 1-6 1-12 2-4 2-5 3-6 3-12 7-9 7-10 8-10 8-11 9-11
+CLASS B m=13 F=8165693 minhp=24
+  HIST B hp=24 65
+  HIST B hp=28 98
+  HIST B hp=30 220
+  HIST B hp=32 528
+  HIST B hp=33 66
+  HIST B hp=34 102
+  HIST B hp=36 622
+  HIST B hp=38 76
+  HIST B hp>=40 8163916
+  EXT B hp=24 F= 0-2 0-12 1-5 1-12 2-4 3-5 3-11 4-11 6-8 6-9 7-9 7-10 8-10
+  EXT B hp=24 F= 0-2 0-12 1-11 1-12 2-4 3-10 3-11 4-10 5-7 5-8 6-8 6-9 7-9
+  EXT B hp=24 F= 0-2 0-12 1-11 1-12 2-10 3-9 3-10 4-6 4-7 5-7 5-8 6-8 9-11
+  EXT B hp=24 F= 0-2 0-12 1-11 1-12 2-11 3-5 3-10 4-7 4-8 5-10 6-8 6-9 7-9
+  EXT B hp=24 F= 0-2 0-12 1-11 1-12 2-11 3-5 3-10 4-7 4-10 5-8 6-8 6-9 7-9
+  EXT B hp=24 F= 0-2 0-12 1-11 1-12 2-11 3-5 3-10 4-8 4-10 5-7 6-8 6-9 7-9
+# m = 14 (CAP=40, MAXEX=6), one process, wall time 7390 s.
+CLASS Z m=14 F=576203591 minhp=24
+  HIST Z hp=24 216
+  HIST Z hp=28 98
+  HIST Z hp=30 350
+  HIST Z hp=32 772
+  HIST Z hp=33 132
+  HIST Z hp=34 102
+  HIST Z hp=36 1699
+  HIST Z hp=38 152
+  HIST Z hp>=40 576200070
+  EXT Z hp=24 F= 0-2 0-3 1-3 1-13 2-13 4-11 4-12 5-11 5-12 6-8 6-9 7-9 7-10 8-10
+  EXT Z hp=24 F= 0-2 0-3 1-4 1-13 2-4 3-13 5-7 5-12 6-9 6-10 7-12 8-10 8-11 9-11
+  EXT Z hp=24 F= 0-2 0-3 1-4 1-13 2-4 3-13 5-7 5-12 6-9 6-12 7-10 8-10 8-11 9-11
+  EXT Z hp=24 F= 0-2 0-3 1-4 1-13 2-4 3-13 5-7 5-12 6-10 6-12 7-9 8-10 8-11 9-11
+  EXT Z hp=24 F= 0-2 0-3 1-4 1-13 2-4 3-13 5-8 5-11 6-10 6-12 7-9 7-10 8-12 9-11
+  EXT Z hp=24 F= 0-2 0-3 1-4 1-13 2-4 3-13 5-8 5-12 6-10 6-11 7-9 7-10 8-12 9-11
+CLASS B m=14 F=103768985 minhp=24
+  HIST B hp=24 14
+  HIST B hp=30 70
+  HIST B hp=32 158
+  HIST B hp=36 728
+  HIST B hp=38 152
+  HIST B hp>=40 103767863
+  EXT B hp=24 F= 0-2 0-13 1-10 1-11 2-8 3-5 3-6 4-6 4-7 5-7 8-13 9-11 9-12 10-12
+  EXT B hp=24 F= 0-2 0-13 1-12 1-13 2-12 3-10 3-11 4-10 4-11 5-7 5-8 6-8 6-9 7-9
+  EXT B hp=24 F= 0-5 0-13 1-3 1-4 2-4 2-12 3-12 5-11 6-8 6-9 7-9 7-10 8-10 11-13
+  EXT B hp=24 F= 0-6 0-13 1-4 1-5 2-4 2-5 3-12 3-13 6-12 7-9 7-10 8-10 8-11 9-11
+  EXT B hp=24 F= 0-7 0-13 1-6 1-7 2-4 2-5 3-5 3-6 4-13 8-10 8-11 9-11 9-12 10-12
+  EXT B hp=24 F= 0-7 0-13 1-6 1-7 2-4 2-5 3-5 3-13 4-6 8-10 8-11 9-11 9-12 10-12

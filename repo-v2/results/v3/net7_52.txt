@@ -1,0 +1,61 @@
+FIRST=2 SECOND=4 mult=16 k=5 l=2 matchings=187204080 robustly-unique=0
+FIRST=3 SECOND=4 mult=16 k=5 l=2 matchings=187204080 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=0 k=5 l=2 matchings=824947568 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=0 k=5 l=2 matchings=423543980 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=2 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=2 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=2 SECOND=20 mult=2 k=5 l=2 matchings=927850560 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=3 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=3 SECOND=2 mult=1 k=5 l=2 matchings=180103280 robustly-unique=0
+FIRST=2 SECOND=3 mult=1 k=5 l=2 matchings=180103280 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=3 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=4 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=1 k=5 l=2 matchings=824947568 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=4 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=5 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=5 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=6 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=6 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=7 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=7 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=8 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=8 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=1 k=5 l=2 matchings=770224844 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=9 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=9 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=10 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=10 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=11 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=11 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=12 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=12 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=13 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=13 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=14 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=14 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=20 SECOND=24 mult=2 MOD=16 REM=15 k=5 l=2 matchings=192319792 robustly-unique=0
+FIRST=20 SECOND=21 mult=2 MOD=16 REM=15 k=5 l=2 matchings=137597068 robustly-unique=0
+FIRST=4 SECOND=20 mult=32 MOD=4 REM=1 k=5 l=2 matchings=159902160 robustly-unique=0
+FIRST=4 SECOND=20 mult=32 MOD=4 REM=0 k=5 l=2 matchings=350522552 robustly-unique=0
+FIRST=3 SECOND=20 mult=2 k=5 l=2 matchings=927850560 robustly-unique=0
+FIRST=20 SECOND=4 mult=32 MOD=4 REM=0 k=5 l=2 matchings=350522552 robustly-unique=0
+FIRST=20 SECOND=4 mult=32 MOD=4 REM=1 k=5 l=2 matchings=159902160 robustly-unique=0
+FIRST=4 SECOND=20 mult=32 MOD=4 REM=2 k=5 l=2 matchings=159902160 robustly-unique=0
+FIRST=20 SECOND=3 mult=2 MOD=4 REM=2 k=5 l=2 matchings=153104560 robustly-unique=0
+FIRST=20 SECOND=4 mult=32 MOD=4 REM=2 k=5 l=2 matchings=159902160 robustly-unique=0
+FIRST=20 SECOND=3 mult=2 MOD=4 REM=1 k=5 l=2 matchings=336964208 robustly-unique=0
+FIRST=4 SECOND=20 mult=32 MOD=4 REM=3 k=5 l=2 matchings=257523688 robustly-unique=0
+FIRST=20 SECOND=2 mult=2 MOD=4 REM=2 k=5 l=2 matchings=153104560 robustly-unique=0
+FIRST=20 SECOND=3 mult=2 MOD=4 REM=3 k=5 l=2 matchings=153104560 robustly-unique=0
+FIRST=20 SECOND=2 mult=2 MOD=4 REM=3 k=5 l=2 matchings=153104560 robustly-unique=0
+FIRST=20 SECOND=4 mult=32 MOD=4 REM=3 k=5 l=2 matchings=257523688 robustly-unique=0
+FIRST=4 SECOND=3 mult=16 k=5 l=2 matchings=187204080 robustly-unique=0
+FIRST=20 SECOND=3 mult=2 MOD=4 REM=0 k=5 l=2 matchings=284677232 robustly-unique=0
+FIRST=20 SECOND=2 mult=2 MOD=4 REM=1 k=5 l=2 matchings=336964208 robustly-unique=0
+FIRST=4 SECOND=5 mult=16 k=5 l=2 matchings=180103280 robustly-unique=0
+FIRST=4 SECOND=8 mult=192 k=5 l=2 matchings=187204080 robustly-unique=0
+FIRST=4 SECOND=6 mult=16 k=5 l=2 matchings=187204080 robustly-unique=0
+FIRST=4 SECOND=7 mult=16 k=5 l=2 matchings=187204080 robustly-unique=0
+FIRST=4 SECOND=2 mult=16 k=5 l=2 matchings=187204080 robustly-unique=0
+FIRST=20 SECOND=2 mult=2 MOD=4 REM=0 k=5 l=2 matchings=284677232 robustly-unique=0
+DONE

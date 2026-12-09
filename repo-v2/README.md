@@ -194,6 +194,75 @@ python3 test_double.py ../../../hc
 python3 rigid_small.py ../../../hc
 ```
 
+## Versión 3 (noviembre–diciembre 2026): patrones {1,1}, {1,k} y {1,1,1}
+
+Material de las §8.3–8.4 del artículo (enchufes de un tramo, expansión en rombo,
+empalme de Brinkmann–De Pauw, redes) y de las búsquedas sobre el patrón `{1,1,1}`.
+Está en `src/c/v3`, `src/python/v3`, `src/audit111` y `results/v3`. La lista de
+cambios del artículo está en `CAMBIOS-v3.md`; las notas de trabajo, incluidos los
+intentos negativos, en `CORTES-11.md`; y el índice de las salidas guardadas en
+`results/v3/LEEME.md`.
+
+Los programas en C se compilan con `make <nombre>` (regla genérica del `Makefile`).
+
+| programa (`src/c/v3`) | qué hace | resultado que sostiene |
+|---|---|---|
+| `near111` | recorre todos los pares con patrón `{1,1}` (`M=2`) o `{1,1,1}` (`M=3`) y cuenta los ciclos buenos | Teorema 8.20(a): ningún par rígido `{1,1}` con `n ≤ 15` |
+| `nss11` | ciclos hamiltonianos que contienen los dos tramos de un par `{1,1}` | Lema 8.10 y la discusión que lo sigue |
+| `plug1` | lados de un corte de 2 aristas que separa los tramos; un lado con un único camino hamiltoniano es un *enchufe de un tramo* | no hay enchufes de un tramo con `m ≤ 15` |
+| `gadget11` | gadgets con patrón `{1,1}` o `{1,1,1}` y `o_W = s_W` | el gadget `{1,1,1}` de 7 vértices; ninguno `{1,1}` con `m ≤ 14` |
+| `anneal11` | recocido simulado sobre las cuerdas de un par `{1,1}` minimizando ciclos buenos | indicios para `n = 15..22` (heurístico: solo cotas superiores) |
+| `quot11`, `contr1`, `inner1` | cocientes de la familia de dos `K₄` y modificaciones locales de un lado | intentos negativos documentados en `CORTES-11.md` |
+| `net11` | redes de copias de un par `{1,1}` rígido y vértices extra | Observación 8.19: ninguna red de hasta 7 piezas |
+| `wcls` | enchufes con `s_W = 0` | Sheehan para órdenes pequeños, en la forma de la Prop. 8.6 |
+| `w6` | grafos unívocamente hamiltonianos con `Δ ≤ 4` y peso 6, por perfil de grados | la pregunta del peso 6 de `CORTES-11.md` (`n = 8..13`) |
+| `host2`…`host8`, `gs` | anfitriones para empalmes generalizados con piezas `{1,1,1}` | búsquedas negativas del patrón `{1,1,1}`; `src/audit111` contiene las variantes de auditoría |
+
+| script (`src/python/v3`) | qué comprueba |
+|---|---|
+| `test_cut2.py`, `test_split.py` | la equivalencia bloques con puertos / enchufes / ¬Sheehan (Prop. 8.6) |
+| `test_gadget111.py` | inserción de los gadgets `{1,1,1}` |
+| `test_plug1.py`, `bloques11.py`, `minimos11.py` | Prop. 8.12 (cortes de 2 aristas en el patrón `{1,1}`) y los mínimos de ciclos buenos |
+| `test_rombo.py` | la expansión en rombo (Prop. 8.14) |
+| `test_1k.py` | la correspondencia del Corolario 8.18 (patrones `{1,k}`) |
+| `bdp/` | el grafo `P⁻`, el anfitrión `G₁` de 28 vértices y la construcción del Teorema 8.17 (127 + 55m vértices) |
+| `c3_*.py`, `verifica_*.py`, `wcls_struct.py`, `gsplice.py`, `pm111/` | comprobaciones independientes de las salidas de los programas en C |
+
+## Formalización en Lean 4
+
+`lean/Overlap.lean` es un fichero de Lean 4 sin dependencias (no usa Mathlib). Se
+comprueba con
+
+```bash
+lean lean/Overlap.lean
+```
+
+y al final imprime los axiomas de cada teorema (solo los clásicos: `propext`,
+`Classical.choice`, `Quot.sound`; ningún `sorry`).
+
+**Demostrado sin hipótesis:**
+
+- `sheehan_of_ovGe_one` — Teorema 6.1: `ov(n) ≥ 1` para todo `n` implica Sheehan.
+- `exists_rigid_of_not_ovGe`, `not_ovGe_of_rigid` — la identidad de la escalera de
+  pesos: `ov(n) < k` si y solo si hay un par rígido con `s < k`.
+- `not_sheehan_of_rigid_zero` — un par rígido con `s = 0` es un grafo 4-regular con
+  un único ciclo hamiltoniano.
+- `pattern_sum` — los tamaños de los tramos suman `s`.
+
+**Demostrado a partir de teoremas anteriores del artículo**, que entran como
+hipótesis explícitas y **no** están formalizados (`OneStretch` = Teorema 8.7,
+`Pattern11` = Teorema 8.20(b), `Pattern12` = Corolario 8.18, `Gadget111` =
+inserción del gadget `{1,1,1}`):
+
+- `corollary_8_8` — Sheehan ⇔ `ov(n) ≥ 2` para todo `n`.
+- `corollary_8_22_a` — Sheehan ⇔ `ov(n) ≥ 3` para todo `n`.
+- `corollary_8_22_b` — `ov(n) ≥ 4` para todo `n ≥ 4` ⇔ no hay ningún par rígido con
+  patrón `{1,1,1}`.
+
+Es decir: Lean certifica que las deducciones nuevas son correctas *dadas* esas
+cuatro piezas; no certifica las piezas mismas, ni las familias `Γ_n`, `Δ_n`, ni
+ningún cómputo exhaustivo.
+
 ## Datos
 
 | fichero | contenido |

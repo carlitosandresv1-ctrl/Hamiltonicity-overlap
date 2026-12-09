@@ -51,3 +51,13 @@ El PDF `paper/paper_en_v2.pdf` está recompilado con el texto actual (4 dic 2026
 - **Numeración.** La Obs. `rem:nogo` pasa a 8.19, el teorema del patrón {1,1} a 8.20 y su observación a 8.21.
 - **Problema abierto 4 y resumen.** Quedan los patrones {2,2}, {1,1,1}, {1,1,2} y {1,1,1,1}.
 - El PDF tiene 34 páginas.
+
+## 2026-12-09: auditoría, Corolario 8.22 y formalización en Lean
+
+- **Corolario 8.22, `cor:ov3equiv` (nuevo).** (a) Sheehan ⇔ ov(n) ≥ 3 para todo n. (b) ov(n) ≥ 4 para todo n ≥ 4 ⇔ no existe ningún par rígido con patrón {1,1,1}. Se sigue de los Teoremas 8.7 y 8.20(b), del Corolario 8.18 y del gadget {1,1,1} de 7 vértices.
+- **Restricción n ≥ 9.** La Proposición 7.4 (motor de iteración) se enuncia orden a orden; (H₄) en el Corolario 7.14 y la hipótesis de la Proposición 8.3 se limitan a pares con al menos nueve vértices. Sin esa restricción los pares rígidos de n = 6, 7, 8 las refutaban. El Corolario 7.14 tiene ahora demostración.
+- **Escalera de pesos.** El peso 4 pasa de «abierto» a «vacío si Sheehan»; quedan dos peldaños (6 y 8), y el primero es exactamente el patrón {1,1,1}.
+- **Resumen, introducción y apertura de §8** actualizados con la equivalencia ov(n) ≥ 3.
+- **Bibliografía.** Se añade el preprint de Liu, Liu y Ning (arXiv:2611.06985), que baja el umbral de grado de 23 a 17.
+- **Lean.** `lean/Overlap.lean` (Lean 4, sin dependencias): Teorema 6.1, identidad de la escalera y caso s = 0 demostrados; Corolarios 8.8 y 8.22 deducidos de los teoremas anteriores tomados como hipótesis. La formalización detectó que (b) necesita n ≥ 4, porque ov(3) = 3.
+- El PDF tiene 35 páginas; fecha «December 2026».

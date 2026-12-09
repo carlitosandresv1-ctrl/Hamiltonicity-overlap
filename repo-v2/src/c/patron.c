@@ -130,48 +130,44 @@ static void completa(int desde)
 /* ---- colocacion de los tramos sobre H ---- */
 static int k[8], c;
 
+static int hueco[8];
+
+/* composiciones de 'resto' en las partes hueco[i..c-1], todas >= 1 */
+static void rec_huecos(int i, int resto)
+{
+    if (i == c - 1) {
+        hueco[i] = resto;
+        if (hueco[i] < 1) return;
+        /* construir S */
+        memset(gradoF, 0, sizeof gradoF);
+        memset(enF, 0, sizeof enF);
+        nF = 0;
+        int pos = 0;
+        for (int j = 0; j < c; j++) {
+            for (int t = 0; t < k[j]; t++) {
+                int a = pos % n, b = (pos + 1) % n;
+                int x = a < b ? a : b, y = a < b ? b : a;
+                Fu[nF] = x; Fv[nF] = y; nF++;
+                enF[a][b] = enF[b][a] = 1;
+                gradoF[a]++; gradoF[b]++;
+                pos++;
+            }
+            pos += hueco[j];
+        }
+        int ok = 1;
+        for (int v = 0; v < n; v++) if (gradoF[v] > 2) ok = 0;
+        if (ok) completa(0);
+        return;
+    }
+    for (int x = 1; x <= resto - (c - 1 - i); x++) { hueco[i] = x; rec_huecos(i + 1, resto - x); }
+}
+
 static void coloca(void)
 {
     /* huecos g_1..g_c >= 1 con sum k + sum g = n ; primer tramo empieza en 0 */
     int libre = n - 5;
     if (libre < c) return;
-    int g[8];
-    /* composiciones de 'libre' en c partes >= 1 */
-    int tope = libre - c;
-    int idxs[8];
-    for (int i = 0; i < c; i++) idxs[i] = 0;
-    /* enumeracion simple por recursion manual sobre c <= 5 */
-    int pila[8], nivel = 0;
-    (void)tope; (void)idxs; (void)pila; (void)nivel;
-    /* recursion explicita */
-    void rec(int i, int resto) {
-        if (i == c - 1) {
-            g[i] = resto;
-            if (g[i] < 1) return;
-            /* construir S */
-            memset(gradoF, 0, sizeof gradoF);
-            memset(enF, 0, sizeof enF);
-            nF = 0;
-            int pos = 0;
-            for (int j = 0; j < c; j++) {
-                for (int t = 0; t < k[j]; t++) {
-                    int a = pos % n, b = (pos + 1) % n;
-                    int x = a < b ? a : b, y = a < b ? b : a;
-                    Fu[nF] = x; Fv[nF] = y; nF++;
-                    enF[a][b] = enF[b][a] = 1;
-                    gradoF[a]++; gradoF[b]++;
-                    pos++;
-                }
-                pos += g[j];
-            }
-            int ok = 1;
-            for (int v = 0; v < n; v++) if (gradoF[v] > 2) ok = 0;
-            if (ok) completa(0);
-            return;
-        }
-        for (int x = 1; x <= resto - (c - 1 - i); x++) { g[i] = x; rec(i + 1, resto - x); }
-    }
-    rec(0, libre);
+    rec_huecos(0, libre);
 }
 
 static void permuta(int *a, int m, int prof2)
